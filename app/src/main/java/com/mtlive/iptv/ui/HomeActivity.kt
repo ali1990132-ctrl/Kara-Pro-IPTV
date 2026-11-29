@@ -25,7 +25,8 @@ class HomeActivity : AppCompatActivity() {
         b.tileLive.setOnClickListener { startActivity(SectionActivity.intent(this, ContentType.LIVE)) }
         b.tileSeries.setOnClickListener { startActivity(SectionActivity.intent(this, ContentType.SERIES)) }
         b.tileMovies.setOnClickListener { startActivity(SectionActivity.intent(this, ContentType.MOVIE)) }
-        b.tileUpdate.setOnClickListener { Updater.manualCheck(this, lifecycleScope) { showUpdateState(it) } }
+        b.tileRenew.setOnClickListener { startActivity(Intent(this, SubscriptionActivity::class.java)) }
+        b.btnUpdateApp.setOnClickListener { Updater.manualCheck(this, lifecycleScope) }
         b.btnReload.setOnClickListener { Cache.clear(); refreshCounts(true) }
         b.btnLogout.setOnClickListener {
             AlertDialog.Builder(this)
@@ -39,16 +40,10 @@ class HomeActivity : AppCompatActivity() {
                 .setNegativeButton(R.string.no, null)
                 .show()
         }
-        showUpdateState(Updater.latest)
         b.tileLive.requestFocus()
 
         // التحديث إجباري: إذا نزل تحديث وهو مفتوح تطلع شاشة التحديث
-        Updater.enforce(this, lifecycleScope) { showUpdateState(it) }
-    }
-
-    private fun showUpdateState(info: UpdateInfo?) {
-        b.countUpdate.text = if (Updater.hasUpdate(info)) getString(R.string.tile_update_new)
-                             else getString(R.string.tile_update_sub, Updater.currentName)
+        Updater.enforce(this, lifecycleScope)
     }
 
     override fun onResume() {

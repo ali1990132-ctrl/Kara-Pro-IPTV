@@ -108,10 +108,15 @@ class PaymentActivity : AppCompatActivity() {
     private fun sendWhatsApp(message: String, image: Uri?) {
         val waPkg = waPackage()
         if (image != null && waPkg != null) {
+            // واتساب أحياناً ما يحط النص كتعليق تلقائياً مع الصورة،
+            // فننسخ المعلومات للحافظة حتى يقدر يلصقها كتعليق
+            copy(message)
+            Toast.makeText(this, R.string.wa_info_copied, Toast.LENGTH_LONG).show()
             val send = Intent(Intent.ACTION_SEND).apply {
                 type = contentResolver.getType(image) ?: "image/*"
                 putExtra(Intent.EXTRA_STREAM, image)
                 putExtra(Intent.EXTRA_TEXT, message)
+                clipData = ClipData.newRawUri("receipt", image)
                 putExtra("jid", "${Plans.WHATSAPP}@s.whatsapp.net")
                 setPackage(waPkg)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)

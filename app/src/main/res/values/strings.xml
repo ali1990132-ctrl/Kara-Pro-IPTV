@@ -152,4 +152,8 @@
     <string name="wa_not_installed">واتساب غير مثبّت على الجهاز</string>
     <string name="none">لا يوجد</string>
     <string name="wa_msg_header">طلب اشتراك A&amp;S 4K</string>
+    <string name="tile_renew">تجديد الاشتراك</string>
+    <string name="tile_renew_sub">الباقات والأسعار</string>
+    <string name="update_app">تحديث التطبيق</string>
+    <string name="wa_info_copied">نُسخت معلومات الطلب — الصقها كتعليق مع الصورة إذا ما ظهرت</string>
 </resources>

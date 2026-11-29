@@ -19,7 +19,7 @@
 
         <include android:id="@+id/topbar" layout="@layout/layout_topbar" />
 
-        <!-- المربعات بالترتيب (من اليمين): بث مباشر، مسلسلات، أفلام، تحديث التطبيق -->
+        <!-- المربعات بالترتيب (من اليمين): بث مباشر، مسلسلات، أفلام، تجديد الاشتراك -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -32,11 +32,11 @@
             android:paddingEnd="14dp"
             android:paddingBottom="10dp">
 
-            <FrameLayout android:id="@+id/tileUpdate" style="@style/HomeTileFrame">
+            <FrameLayout android:id="@+id/tileRenew" style="@style/HomeTileFrame">
                 <LinearLayout style="@style/HomeTileInner">
-                    <ImageView style="@style/HomeTileIcon" android:src="@drawable/ic_update" />
-                    <TextView style="@style/HomeTileTitle" android:text="@string/tile_update" />
-                    <TextView android:id="@+id/countUpdate" style="@style/HomeTileCount" />
+                    <ImageView style="@style/HomeTileIcon" android:src="@drawable/ic_price" />
+                    <TextView style="@style/HomeTileTitle" android:text="@string/tile_renew" />
+                    <TextView style="@style/HomeTileCount" android:text="@string/tile_renew_sub" />
                 </LinearLayout>
                 <ImageView style="@style/HomeTileArrow" />
             </FrameLayout>
@@ -109,6 +109,13 @@
                 android:layout_marginStart="10dp"
                 android:drawableStart="@drawable/ic_refresh"
                 android:text="@string/reload" />
+
+            <TextView
+                android:id="@+id/btnUpdateApp"
+                style="@style/PillButton"
+                android:layout_marginStart="10dp"
+                android:drawableStart="@drawable/ic_update"
+                android:text="@string/update_app" />
 
             <TextView
                 android:id="@+id/btnLogout"
