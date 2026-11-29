@@ -1,7 +1,7 @@
 {
-  "versionCode": 23,
-  "versionName": "1.3.0",
-  "url": "https://github.com/ali1990132-ctrl/Kara-Pro-IPTV/raw/as-tv-pro-update/A%26S_TV_pro_v23.apk",
-  "notes": "إضافة خيار تجديد الاشتراك وطرق الدفع",
+  "versionCode": 24,
+  "versionName": "1.3.1",
+  "url": "https://github.com/ali1990132-ctrl/Kara-Pro-IPTV/raw/as-tv-pro-update/A%26S_TV_pro_v24.apk",
+  "notes": "نقل زر تجديد الاشتراك وجعل إرفاق الوصل إلزامياً",
   "force": true
 }
