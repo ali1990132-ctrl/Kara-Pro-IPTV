@@ -147,7 +147,7 @@
     <string name="none">None</string>
     <string name="wa_msg_header">A&amp;S 4K subscription request</string>
     <string name="tile_renew">Renew subscription</string>
-    <string name="tile_renew_sub">Packages & prices</string>
+    <string name="tile_renew_sub">Packages &amp; prices</string>
     <string name="update_app">Update app</string>
     <string name="wa_info_copied">Order details copied — paste as caption with the image if not shown</string>
 </resources>
