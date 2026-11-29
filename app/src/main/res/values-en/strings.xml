@@ -156,4 +156,8 @@
     <string name="notif_expiry_title">Your subscription is about to expire</string>
     <string name="notif_expiry_days">%1$d days left on your A&amp;S 4K subscription — renew now</string>
     <string name="notif_expiry_today">Your A&amp;S 4K subscription expires today — renew now</string>
+    <string name="host_optional">Host (optional)</string>
+    <string name="show_password">Show password</string>
+    <string name="show_host">Show host</string>
+    <string name="login_hint">Enter your username and password</string>
 </resources>

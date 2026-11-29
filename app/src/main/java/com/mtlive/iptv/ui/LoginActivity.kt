@@ -2,6 +2,7 @@ package com.mtlive.iptv.ui
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.InputType
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import androidx.appcompat.app.AppCompatActivity
@@ -28,6 +29,18 @@ class LoginActivity : AppCompatActivity() {
         if (!guardTamper()) return
 
         b.etUser.setText(SessionStore.lastUser(this))
+        b.etHost.setText(SessionStore.lastHost(this))
+
+        b.cbShowPass.setOnCheckedChangeListener { _, on ->
+            b.etPass.inputType = if (on) InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                                                 else InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            b.etPass.setSelection(b.etPass.text.length)
+        }
+        b.cbShowHost.setOnCheckedChangeListener { _, on ->
+            b.boxHost.visibility = if (on) View.VISIBLE else View.GONE
+        }
+        // لو عنده هوست محفوظ نظهر الحقل مباشرة
+        if (b.etHost.text.isNotEmpty()) b.cbShowHost.isChecked = true
 
         b.btnLogin.setOnClickListener { doLogin() }
         b.etPass.setOnEditorActionListener { _, id, _ ->
@@ -38,14 +51,24 @@ class LoginActivity : AppCompatActivity() {
     private fun doLogin() {
         val user = b.etUser.text.toString().trim()
         val pass = b.etPass.text.toString().trim()
+        val host = b.etHost.text.toString().trim()
         if (user.isEmpty() || pass.isEmpty()) {
             showError(getString(R.string.fill_all)); return
         }
         setLoading(true)
         lifecycleScope.launch {
             try {
-                // يجرّب كل السيرفرات المسموحة ويختار اللي يقبل الحساب
-                val (normalized, info) = XtreamApi.autoLogin(user, pass)
+                val normalized: String
+                val info: com.mtlive.iptv.data.XUser
+                if (host.isEmpty()) {
+                    // الهوست اختياري: لو فاضي يجرّب سيرفرات التطبيق ويختار اللي يقبل الحساب
+                    val pair = XtreamApi.autoLogin(user, pass)
+                    normalized = pair.first; info = pair.second
+                } else {
+                    // لو كتب هوست يدخل عليه مباشرة
+                    normalized = XtreamApi.normalize(host)
+                    info = XtreamApi(normalized, user, pass).login()
+                }
                 val s = Session(normalized, user, pass, info.expDate, info.activeCons, info.maxConnections)
                 SessionStore.save(this@LoginActivity, s)
                 SessionStore.rememberLast(this@LoginActivity, normalized, user)

@@ -117,7 +117,7 @@ class GridActivity : AppCompatActivity() {
             }
             Mode.ACCOUNTS -> {
                 val cur = Cache.session
-                accounts = AccountsStore.all(this).filter { XtreamApi.isAllowed(it.host) }
+                accounts = AccountsStore.all(this)
                 accounts.map { a ->
                     val isCur = cur != null && cur.host == a.host && cur.username == a.username
                     Card(

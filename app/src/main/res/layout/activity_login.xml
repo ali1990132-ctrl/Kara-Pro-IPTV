@@ -21,31 +21,29 @@
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="16dp"
-            android:paddingBottom="16dp">
+            android:paddingTop="14dp"
+            android:paddingBottom="14dp">
 
             <LinearLayout
-                android:layout_width="360dp"
+                android:layout_width="400dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:background="@drawable/bg_card"
-                android:layoutDirection="ltr"
                 android:orientation="vertical"
                 android:paddingStart="24dp"
-                android:paddingTop="18dp"
+                android:paddingTop="16dp"
                 android:paddingEnd="24dp"
                 android:paddingBottom="16dp">
 
                 <ImageView
                     android:layout_width="match_parent"
-                    android:layout_height="96dp"
-                    android:layout_marginBottom="12dp"
+                    android:layout_height="92dp"
+                    android:layout_marginBottom="10dp"
                     android:contentDescription="@string/app_name"
                     android:scaleType="fitCenter"
                     android:src="@drawable/logo" />
 
-
-                <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layoutDirection="ltr">
                     <EditText
                         android:id="@+id/etUser"
                         style="@style/LoginInput"
@@ -56,7 +54,7 @@
                     <ImageView style="@style/LoginIcon" android:src="@drawable/ic_user" />
                 </FrameLayout>
 
-                <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+                <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layoutDirection="ltr">
                     <EditText
                         android:id="@+id/etPass"
                         style="@style/LoginInput"
@@ -68,11 +66,55 @@
                     <ImageView style="@style/LoginIcon" android:src="@drawable/ic_lock" />
                 </FrameLayout>
 
+                <FrameLayout
+                    android:id="@+id/boxHost"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layoutDirection="ltr"
+                    android:visibility="gone">
+                    <EditText
+                        android:id="@+id/etHost"
+                        style="@style/LoginInput"
+                        android:hint="@string/host_optional"
+                        android:imeOptions="actionDone"
+                        android:inputType="textUri|textNoSuggestions" />
+                    <ImageView style="@style/LoginIcon" android:src="@drawable/ic_globe" />
+                </FrameLayout>
+
+                <CheckBox
+                    android:id="@+id/cbShowPass"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:buttonTint="@color/gold"
+                    android:text="@string/show_password"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbShowHost"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/gold"
+                    android:text="@string/show_host"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:text="@string/login_hint"
+                    android:textColor="@color/gold_light"
+                    android:textSize="13sp" />
+
                 <TextView
                     android:id="@+id/tvError"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="6dp"
                     android:gravity="center"
                     android:textColor="#FFFF6B81"
                     android:textSize="13sp"
@@ -82,14 +124,14 @@
                     <Button
                         android:id="@+id/btnLogin"
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
-                        android:background="@drawable/bg_btn_red"
+                        android:layout_height="50dp"
+                        android:background="@drawable/bg_btn_green"
                         android:nextFocusUp="@id/etPass"
                         android:stateListAnimator="@null"
                         android:text="@string/login"
                         android:textAllCaps="false"
                         android:textColor="@color/white"
-                        android:textSize="16sp"
+                        android:textSize="17sp"
                         android:textStyle="bold" />
                     <ProgressBar
                         android:id="@+id/progress"

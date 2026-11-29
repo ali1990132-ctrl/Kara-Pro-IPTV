@@ -158,7 +158,7 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun showAccounts() {
-        val accounts = AccountsStore.all(this).filter { com.mtlive.iptv.data.XtreamApi.isAllowed(it.host) }
+        val accounts = AccountsStore.all(this)
         val current = Cache.session
         val labels = accounts.map { a ->
             val mark = if (current != null && a.host == current.host && a.username == current.username) "✓  " else ""

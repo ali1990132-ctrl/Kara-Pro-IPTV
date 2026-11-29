@@ -45,7 +45,6 @@ class XtreamApi(server: String, private val username: String, private val passwo
     suspend fun login(): XUser = loginWith(client)
 
     suspend fun loginWith(http: OkHttpClient): XUser {
-        if (!isAllowed(base)) throw RuntimeException("السيرفر غير مسموح")
         val res: XLogin? = fetchWith(http, api(), XLogin::class.java)
         val info = res?.userInfo ?: throw RuntimeException("بيانات الدخول غير صحيحة")
         if (info.auth == 0) throw RuntimeException("بيانات الدخول غير صحيحة")
@@ -163,7 +162,8 @@ class XtreamApi(server: String, private val username: String, private val passwo
         fun serverLabel(host: String): String {
             val h = normalize(host).lowercase()
             val i = ALLOWED_HOSTS.indexOfFirst { it.lowercase() == h || it.lowercase().removeSuffix(":80") == h }
-            return if (i >= 0) "Server ${i + 1}" else "—"
+            if (i >= 0) return "Server ${i + 1}"
+            return normalize(host).removePrefix("http://").removePrefix("https://")
         }
 
         private val loginClient: OkHttpClient by lazy {

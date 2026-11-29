@@ -39,11 +39,6 @@ fun Activity.guardTamper(): Boolean {
 fun Activity.requireSession(): Boolean {
     if (!guardTamper()) return false
     if (Cache.session == null) Cache.session = SessionStore.load(this)
-    val cur = Cache.session
-    if (cur != null && !com.mtlive.iptv.data.XtreamApi.isAllowed(cur.host)) {
-        SessionStore.clear(this)
-        Cache.session = null
-    }
     if (Cache.session == null) {
         startActivity(Intent(this, LoginActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
         finish()
