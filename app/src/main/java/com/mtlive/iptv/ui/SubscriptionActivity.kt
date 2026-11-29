@@ -26,7 +26,11 @@ class SubscriptionActivity : AppCompatActivity() {
         b = ActivitySubscriptionBinding.inflate(layoutInflater)
         setContentView(b.root)
         fullscreen()
-        setupTopbar(b.topbar, Tabs.SUBS)
+        if (intent.getBooleanExtra(EXTRA_STANDALONE, false)) {
+            b.topbar.root.visibility = View.GONE
+        } else {
+            setupTopbar(b.topbar, Tabs.SUBS)
+        }
 
         Plans.packages.forEach { p ->
             val row = ItemSelectBinding.inflate(LayoutInflater.from(this), b.listPackages, false)
@@ -74,4 +78,6 @@ class SubscriptionActivity : AppCompatActivity() {
                 .putExtra(PaymentActivity.EXTRA_METHOD, m)
         )
     }
+
+    companion object { const val EXTRA_STANDALONE = "standalone" }
 }

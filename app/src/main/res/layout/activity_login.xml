@@ -142,6 +142,23 @@
                         android:indeterminateTint="@color/white"
                         android:visibility="gone" />
                 </FrameLayout>
+
+                <TextView
+                    android:id="@+id/btnPrices"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_pill_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:drawableStart="@drawable/ic_price"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="@color/gold"
+                    android:gravity="center"
+                    android:text="@string/subscriptions"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
             </LinearLayout>
         </FrameLayout>
     </ScrollView>

@@ -42,6 +42,9 @@ class LoginActivity : AppCompatActivity() {
         // لو عنده هوست محفوظ نظهر الحقل مباشرة
         if (b.etHost.text.isNotEmpty()) b.cbShowHost.isChecked = true
 
+        b.btnPrices.setOnClickListener {
+            startActivity(Intent(this, SubscriptionActivity::class.java).putExtra(SubscriptionActivity.EXTRA_STANDALONE, true))
+        }
         b.btnLogin.setOnClickListener { doLogin() }
         b.etPass.setOnEditorActionListener { _, id, _ ->
             if (id == EditorInfo.IME_ACTION_DONE) { doLogin(); true } else false
