@@ -133,39 +133,38 @@ class PaymentActivity : AppCompatActivity() {
     }
 
     private fun sendWhatsApp(message: String, image: Uri) {
-        val waPkg = waPackage()
-        if (waPkg == null) { Toast.makeText(this, R.string.wa_not_installed, Toast.LENGTH_LONG).show(); return }
-
         // واتساب أحياناً ما يحط النص كتعليق تلقائياً مع الصورة،
         // فننسخ المعلومات للحافظة حتى يقدر يلصقها كتعليق
         copy(message)
         Toast.makeText(this, R.string.wa_info_copied, Toast.LENGTH_LONG).show()
 
+        val waPkg = waPackage()
         val mime = contentResolver.getType(image) ?: "image/*"
 
-        // محاولة 1: إرسال الصورة مباشرة لرقم محدد (jid)
-        val toChat = Intent(Intent.ACTION_SEND).apply {
+        fun base() = Intent(Intent.ACTION_SEND).apply {
             type = mime
             putExtra(Intent.EXTRA_STREAM, image)
             putExtra(Intent.EXTRA_TEXT, message)
             clipData = ClipData.newRawUri("receipt", image)
-            putExtra("jid", "${Plans.WHATSAPP}@s.whatsapp.net")
-            setPackage(waPkg)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        if (toChat.resolveActivity(packageManager) != null) {
+
+        // محاولة 1: إرسال الصورة مباشرة لرقم محدد (jid) داخل واتساب
+        if (waPkg != null) {
+            val toChat = base().apply {
+                putExtra("jid", "${Plans.WHATSAPP}@s.whatsapp.net")
+                setPackage(waPkg)
+            }
             try { startActivity(toChat); return } catch (e: Exception) { }
+            // محاولة 2: مشاركة الصورة لواتساب (يختار الرقم)
+            val toApp = base().apply { setPackage(waPkg) }
+            try { startActivity(toApp); return } catch (e: Exception) { }
         }
-        // محاولة 2: مشاركة الصورة لواتساب (يختار الرقم من القائمة)
-        val share = Intent(Intent.ACTION_SEND).apply {
-            type = mime
-            putExtra(Intent.EXTRA_STREAM, image)
-            putExtra(Intent.EXTRA_TEXT, message)
-            clipData = ClipData.newRawUri("receipt", image)
-            setPackage(waPkg)
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        }
-        try { startActivity(share) } catch (e: Exception) {
+
+        // محاولة 3: قائمة المشاركة العامة (المستخدم يختار واتساب)
+        try {
+            startActivity(Intent.createChooser(base(), getString(R.string.activate)))
+        } catch (e: Exception) {
             Toast.makeText(this, R.string.wa_not_installed, Toast.LENGTH_LONG).show()
         }
     }

@@ -158,4 +158,8 @@
     <string name="wa_info_copied">نُسخت معلومات الطلب — الصقها كتعليق مع الصورة إذا ما ظهرت</string>
     <string name="need_receipt">أرفق وصل التحويل أولاً</string>
     <string name="activation_time">وقت التفعيل</string>
+    <string name="notif_channel">تنبيهات الاشتراك</string>
+    <string name="notif_expiry_title">اشتراكك قريب الانتهاء</string>
+    <string name="notif_expiry_days">تبقّى %1$d يوم على انتهاء اشتراكك في A&amp;S 4K — جدّد الآن</string>
+    <string name="notif_expiry_today">ينتهي اشتراكك في A&amp;S 4K اليوم — جدّد الآن</string>
 </resources>

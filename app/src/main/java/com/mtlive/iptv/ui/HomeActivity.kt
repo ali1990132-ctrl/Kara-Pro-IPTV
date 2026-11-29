@@ -7,7 +7,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.mtlive.iptv.R
 import com.mtlive.iptv.data.Cache
+import android.os.Build
+import androidx.core.app.ActivityCompat
 import com.mtlive.iptv.data.ContentType
+import com.mtlive.iptv.data.ExpiryReminder
 import com.mtlive.iptv.data.SessionStore
 import com.mtlive.iptv.databinding.ActivityHomeBinding
 import kotlinx.coroutines.launch
@@ -21,6 +24,7 @@ class HomeActivity : AppCompatActivity() {
         b = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(b.root)
         fullscreen()
+        requestNotifPermission()
 
         b.tileLive.setOnClickListener { startActivity(SectionActivity.intent(this, ContentType.LIVE)) }
         b.tileSeries.setOnClickListener { startActivity(SectionActivity.intent(this, ContentType.SERIES)) }
@@ -52,6 +56,7 @@ class HomeActivity : AppCompatActivity() {
         setupTopbar(b.topbar, Tabs.HOME)
         val s = Cache.session!!
         b.tvAccount.text = getString(R.string.account_id, s.username)
+        ExpiryReminder.onSession(this, s.expDate)
         refreshCounts(false)
     }
 
@@ -72,6 +77,13 @@ class HomeActivity : AppCompatActivity() {
                     tv.text = "${getString(sub)} • $n"
                 } catch (e: Exception) { tv.text = getString(sub) }
             }
+        }
+    }
+
+    private fun requestNotifPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            try { ActivityCompat.requestPermissions(this, arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 55) } catch (e: Exception) {}
         }
     }
 }
