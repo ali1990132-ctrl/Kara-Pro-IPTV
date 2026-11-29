@@ -144,7 +144,7 @@
     <string name="kind_youth">شبابي</string>
     <string name="discount_code">كود الخصم (اختياري)</string>
     <string name="discount_hint">إن وجد</string>
-    <string name="attach_receipt">إرفاق وصل التحويل</string>
+    <string name="attach_receipt">إرفاق وصل التحويل (إجباري)</string>
     <string name="receipt_attached">تم إرفاق الوصل</string>
     <string name="activate">تفعيل</string>
     <string name="need_name">اكتب اسم الزبون</string>
@@ -156,4 +156,6 @@
     <string name="tile_renew_sub">الباقات والأسعار</string>
     <string name="update_app">تحديث التطبيق</string>
     <string name="wa_info_copied">نُسخت معلومات الطلب — الصقها كتعليق مع الصورة إذا ما ظهرت</string>
+    <string name="need_receipt">أرفق وصل التحويل أولاً</string>
+    <string name="activation_time">وقت التفعيل</string>
 </resources>

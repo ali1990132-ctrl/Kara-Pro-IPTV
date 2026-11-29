@@ -138,7 +138,7 @@
     <string name="kind_youth">Youth</string>
     <string name="discount_code">Discount code (optional)</string>
     <string name="discount_hint">If any</string>
-    <string name="attach_receipt">Attach transfer receipt</string>
+    <string name="attach_receipt">Attach transfer receipt (required)</string>
     <string name="receipt_attached">Receipt attached</string>
     <string name="activate">Activate</string>
     <string name="need_name">Enter the customer name</string>
@@ -150,4 +150,6 @@
     <string name="tile_renew_sub">Packages &amp; prices</string>
     <string name="update_app">Update app</string>
     <string name="wa_info_copied">Order details copied — paste as caption with the image if not shown</string>
+    <string name="need_receipt">Attach the transfer receipt first</string>
+    <string name="activation_time">Activation time</string>
 </resources>
