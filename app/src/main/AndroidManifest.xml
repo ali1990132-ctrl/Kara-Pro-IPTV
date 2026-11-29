@@ -62,6 +62,17 @@
             android:screenOrientation="sensorLandscape" />
 
         <activity
+            android:name=".ui.SubscriptionActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape" />
+
+        <activity
+            android:name=".ui.PaymentActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".ui.UpdateActivity"
             android:exported="false"
             android:screenOrientation="sensorLandscape" />

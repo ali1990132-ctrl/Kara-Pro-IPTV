@@ -92,20 +92,6 @@
                 android:paddingEnd="14dp">
 
                 <TextView
-                    android:id="@+id/tvInternet"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:drawableStart="@drawable/ic_code"
-                    android:drawablePadding="8dp"
-                    android:text="@string/designed_by"
-                    android:textColor="@color/gold_light"
-                    android:textSize="12.5sp"
-                    android:textStyle="bold"
-                    app:drawableTint="@color/gold" />
-
-                <View android:layout_width="1.5dp" android:layout_height="22dp" android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:background="#80F5C04A" />
-
-                <TextView
                     android:id="@+id/tvAccount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
