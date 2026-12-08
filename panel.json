@@ -1,0 +1,15 @@
+{
+  "hosts": [
+    "http://ktvs.xyz:8080",
+    "http://karaali.online:2052",
+    "http://8ksh1856.site:8080",
+    "http://renvioweb.online:8080",
+    "http://amlive.cc:80"
+  ],
+  "notification": {
+    "id": 0,
+    "title": "",
+    "body": "",
+    "active": false
+  }
+}
