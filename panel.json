@@ -7,9 +7,9 @@
     "http://amlive.cc:80"
   ],
   "notification": {
-    "id": 0,
-    "title": "",
-    "body": "",
-    "active": false
+    "id": 1,
+    "title": "Hg",
+    "body": "Hg",
+    "active": true
   }
 }
