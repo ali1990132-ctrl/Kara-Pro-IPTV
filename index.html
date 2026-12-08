@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم A&S TV Pro</title>
+<meta name="claude:search" content="A&S TV Pro admin control panel. The developer adds or removes IPTV server hosts and sends a broadcast notification to all app users, saved to a GitHub config file with a personal access token. Dark blue Arabic RTL dashboard.">
+<style>
+  :root{
+    --bg1:#0b2f7a; --bg2:#071e55; --bg3:#030a1e;
+    --card:#0f1c47; --card2:#0b1733; --line:#2b4a86; --accent:#2f8cff; --accent2:#28c76f;
+    --txt:#eaf2ff; --mut:#9db6e0; --gold:#ffd36a; --danger:#ff5d5d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:var(--txt);
+    background:linear-gradient(160deg,var(--bg1),var(--bg2) 45%,var(--bg3));min-height:100vh;padding:18px}
+  .wrap{max-width:720px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .brand h1{font-size:22px;margin:0}
+  .brand .logo{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#4fb4ff,#1e3a8a);
+    display:flex;align-items:center;justify-content:center;font-weight:bold;color:#fff;font-size:16px;box-shadow:0 0 18px #2f8cff88}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 6px 20px #0006}
+  .card h2{font-size:17px;margin:0 0 12px;color:#bcd7ff;display:flex;align-items:center;gap:8px}
+  label{display:block;font-size:14px;color:var(--mut);margin:10px 0 5px}
+  input[type=text],input[type=password],textarea{width:100%;background:var(--card2);border:1px solid #39559a;border-radius:12px;
+    color:var(--txt);font-size:16px;padding:12px;outline:none;font-family:inherit}
+  input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #2f8cff33}
+  textarea{min-height:90px;resize:vertical}
+  .btn{border:none;border-radius:24px;color:#fff;font-size:16px;font-weight:bold;padding:12px 20px;cursor:pointer;
+    background:linear-gradient(90deg,#1e6fe8,#2fa4ff);transition:transform .08s}
+  .btn:active{transform:scale(.97)}
+  .btn.green{background:linear-gradient(90deg,#1e6fe8,#28c76f)}
+  .btn.ghost{background:#ffffff22}
+  .btn.danger{background:#ff5d5d33;color:#ffb3b3;border:1px solid #ff5d5d66;padding:8px 14px;font-size:14px}
+  .btn.block{width:100%;margin-top:14px}
+  .row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  .row input{flex:1}
+  .muted{color:var(--mut);font-size:13px;line-height:1.7}
+  .status{margin-top:10px;font-size:14px;padding:10px 12px;border-radius:12px;display:none}
+  .status.ok{display:block;background:#28c76f22;border:1px solid #28c76f66;color:#9ff0bf}
+  .status.err{display:block;background:#ff5d5d22;border:1px solid #ff5d5d66;color:#ffb3b3}
+  .status.info{display:block;background:#2f8cff22;border:1px solid #2f8cff66;color:#bcd7ff}
+  .switch{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .switch input{width:20px;height:20px}
+  details summary{cursor:pointer;color:var(--mut);font-size:14px;margin-bottom:8px}
+  code{background:#0008;padding:2px 6px;border-radius:6px;color:var(--gold);font-size:13px}
+  .pill{font-size:12px;color:var(--mut);background:#0006;border:1px solid var(--line);border-radius:20px;padding:4px 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="logo">A&S</div>
+    <h1>لوحة تحكم A&S TV Pro</h1>
+  </div>
+
+  <!-- connect -->
+  <div class="card">
+    <h2>🔑 الاتصال</h2>
+    <p class="muted">هذه اللوحة للمطور فقط. تحتاج رمز وصول (توكن) من GitHub بصلاحية الكتابة على المستودع، يُحفظ في متصفحك فقط ولا يُرسل لأي جهة أخرى.</p>
+    <details>
+      <summary>كيف أنشئ التوكن؟ (مرة واحدة)</summary>
+      <p class="muted">
+        افتح GitHub ← Settings ← Developer settings ← <b>Personal access tokens</b> ← Fine-grained tokens ← Generate new token.<br>
+        • Repository access: اختر مستودع <code>Kara-Pro-IPTV</code> فقط.<br>
+        • Permissions ← Repository permissions ← <b>Contents: Read and write</b>.<br>
+        انسخ التوكن والصقه هنا.
+      </p>
+    </details>
+    <label>رمز الوصول (GitHub Token)</label>
+    <input type="password" id="token" placeholder="ghp_... أو github_pat_...">
+    <div class="row" style="margin-top:12px">
+      <button class="btn" onclick="saveToken()">حفظ التوكن</button>
+      <button class="btn ghost" onclick="loadPanel()">تحميل الإعدادات الحالية</button>
+    </div>
+    <div id="connStatus" class="status"></div>
+  </div>
+
+  <!-- hosts -->
+  <div class="card">
+    <h2>🖥️ الهوستات (السيرفرات)</h2>
+    <p class="muted">أضف أو احذف السيرفرات. التطبيق يجرّبها كلها عند تسجيل دخول المستخدم ويدخل على اللي يقبل الحساب.</p>
+    <div id="hostList"></div>
+    <button class="btn ghost" onclick="addHost('')">+ إضافة هوست</button>
+  </div>
+
+  <!-- notification -->
+  <div class="card">
+    <h2>🔔 إرسال إشعار للمستخدمين</h2>
+    <p class="muted">يصل الإشعار لكل المستخدمين عند فتح التطبيق، وأيضاً دورياً حتى لو كان مغلقاً (حسب نظام أندرويد).</p>
+    <label>العنوان</label>
+    <input type="text" id="ntTitle" placeholder="مثال: صيانة السيرفر">
+    <label>نص الإشعار</label>
+    <textarea id="ntBody" placeholder="اكتب رسالتك للمستخدمين هنا..."></textarea>
+    <div class="switch">
+      <input type="checkbox" id="ntActive">
+      <label for="ntActive" style="margin:0">الإشعار مفعّل</label>
+      <span class="pill" id="ntIdPill">رقم: 0</span>
+    </div>
+    <button class="btn green block" onclick="sendNotif()">📣 إرسال الإشعار الآن للمستخدمين</button>
+  </div>
+
+  <button class="btn block" onclick="savePanel(false)">💾 حفظ كل التغييرات</button>
+  <div id="saveStatus" class="status"></div>
+  <p class="muted" style="text-align:center;margin-top:16px">A&S TV Pro — لوحة التحكم</p>
+</div>
+
+<script>
+  var OWNER="ali1990132-ctrl", REPO="Kara-Pro-IPTV", BRANCH="as-tv-pro-update", PATH="panel.json";
+  var API="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+PATH;
+  var sha=null, curId=0;
+
+  function tok(){ return document.getElementById('token').value.trim(); }
+  function st(id,msg,cls){ var e=document.getElementById(id); e.className='status '+cls; e.textContent=msg; }
+  function b64enc(s){ return btoa(unescape(encodeURIComponent(s))); }
+  function b64dec(s){ return decodeURIComponent(escape(atob(s.replace(/\n/g,'')))); }
+
+  // hosts UI
+  function addHost(val){
+    var box=document.getElementById('hostList');
+    var row=document.createElement('div'); row.className='row';
+    var inp=document.createElement('input'); inp.type='text'; inp.value=val||''; inp.placeholder='http://host:port';
+    var del=document.createElement('button'); del.className='btn danger'; del.textContent='حذف';
+    del.onclick=function(){ box.removeChild(row); };
+    row.appendChild(inp); row.appendChild(del); box.appendChild(row);
+  }
+  function getHosts(){
+    var out=[]; var ins=document.querySelectorAll('#hostList input');
+    for(var i=0;i<ins.length;i++){ var v=ins[i].value.trim(); if(v) out.push(v); }
+    return out;
+  }
+
+  function saveToken(){
+    try{ localStorage.setItem('astv_gh_token', tok()); st('connStatus','تم حفظ التوكن في هذا المتصفح ✓','ok'); }
+    catch(e){ st('connStatus','تعذر حفظ التوكن','err'); }
+  }
+
+  function headers(){
+    return { 'Authorization':'Bearer '+tok(), 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28' };
+  }
+
+  function loadPanel(){
+    if(!tok()){ st('connStatus','الصق التوكن أولاً','err'); return; }
+    st('connStatus','جاري التحميل...','info');
+    fetch(API+'?ref='+BRANCH+'&t='+Date.now(),{headers:headers()})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(j){
+        sha=j.sha;
+        var data=JSON.parse(b64dec(j.content));
+        document.getElementById('hostList').innerHTML='';
+        (data.hosts||[]).forEach(function(h){ addHost(h); });
+        if(!(data.hosts||[]).length) addHost('');
+        var nt=data.notification||{};
+        curId=nt.id||0;
+        document.getElementById('ntTitle').value=nt.title||'';
+        document.getElementById('ntBody').value=nt.body||'';
+        document.getElementById('ntActive').checked=!!nt.active;
+        document.getElementById('ntIdPill').textContent='رقم: '+curId;
+        st('connStatus','تم تحميل الإعدادات الحالية ✓','ok');
+      })
+      .catch(function(e){ st('connStatus','فشل التحميل: '+e.message+' (تأكد من التوكن وصلاحياته)','err'); });
+  }
+
+  function buildObj(bumpId){
+    var id=curId;
+    if(bumpId) id=curId+1;
+    return {
+      hosts:getHosts(),
+      notification:{
+        id:id,
+        title:document.getElementById('ntTitle').value.trim(),
+        body:document.getElementById('ntBody').value.trim(),
+        active:document.getElementById('ntActive').checked
+      }
+    };
+  }
+
+  function put(obj,msg,statusId,done){
+    if(!tok()){ st(statusId,'الصق التوكن أولاً','err'); return; }
+    if(sha===null){ st(statusId,'اضغط "تحميل الإعدادات الحالية" أولاً','err'); return; }
+    st(statusId,'جاري الحفظ...','info');
+    var payload={ message:msg, content:b64enc(JSON.stringify(obj,null,2)), sha:sha, branch:BRANCH };
+    fetch(API,{method:'PUT',headers:headers(),body:JSON.stringify(payload)})
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,status:r.status,j:j}; }); })
+      .then(function(res){
+        if(!res.ok) throw new Error((res.j&&res.j.message)||('HTTP '+res.status));
+        sha=res.j.content.sha;
+        curId=obj.notification.id;
+        document.getElementById('ntIdPill').textContent='رقم: '+curId;
+        if(done) done();
+      })
+      .catch(function(e){ st(statusId,'فشل الحفظ: '+e.message,'err'); });
+  }
+
+  function savePanel(){
+    put(buildObj(false),'update panel.json','saveStatus',function(){
+      st('saveStatus','تم حفظ كل التغييرات ✓ (الهوستات والإعدادات)','ok');
+    });
+  }
+
+  function sendNotif(){
+    var t=document.getElementById('ntTitle').value.trim();
+    var b=document.getElementById('ntBody').value.trim();
+    if(!t||!b){ st('saveStatus','اكتب العنوان ونص الإشعار','err'); return; }
+    document.getElementById('ntActive').checked=true;
+    put(buildObj(true),'send notification','saveStatus',function(){
+      st('saveStatus','تم إرسال الإشعار للمستخدمين ✓ سيصلهم عند فتح التطبيق','ok');
+    });
+  }
+
+  // init
+  (function(){
+    try{ var t=localStorage.getItem('astv_gh_token'); if(t){ document.getElementById('token').value=t; loadPanel(); } }catch(e){}
+  })();
+</script>
+</body>
+</html>
