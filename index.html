@@ -68,9 +68,15 @@
       </p>
     </details>
     <label>رمز الوصول (GitHub Token)</label>
-    <input type="password" id="token" placeholder="ghp_... أو github_pat_...">
+    <input type="text" id="token" placeholder="ghp_... أو github_pat_..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" name="astv_gh_token_field"
+      style="-webkit-text-security:disc">
+    <div class="switch">
+      <input type="checkbox" id="showTok" onchange="toggleTok()">
+      <label for="showTok" style="margin:0">إظهار التوكن (للتأكد من لصقه صح)</label>
+    </div>
     <div class="row" style="margin-top:12px">
       <button class="btn" onclick="saveToken()">حفظ التوكن</button>
+      <button class="btn ghost" onclick="testToken()">اختبار التوكن</button>
       <button class="btn ghost" onclick="loadPanel()">تحميل الإعدادات الحالية</button>
     </div>
     <div id="connStatus" class="status"></div>
@@ -130,6 +136,21 @@
     return out;
   }
 
+  function toggleTok(){
+    var i=document.getElementById('token');
+    i.style.webkitTextSecurity = document.getElementById('showTok').checked ? 'none' : 'disc';
+  }
+  function testToken(){
+    if(!tok()){ st('connStatus','الصق التوكن أولاً','err'); return; }
+    st('connStatus','جاري اختبار التوكن...','info');
+    fetch('https://api.github.com/user',{headers:headers()})
+      .then(function(r){ return r.json().then(function(j){return {ok:r.ok,status:r.status,j:j};}); })
+      .then(function(res){
+        if(!res.ok) throw new Error((res.j&&res.j.message)||('HTTP '+res.status));
+        st('connStatus','التوكن صحيح ✓ الحساب: '+(res.j.login||'?')+' — اضغط الآن "تحميل الإعدادات الحالية"','ok');
+      })
+      .catch(function(e){ st('connStatus','التوكن مرفوض: '+e.message+' — انسخه من جديد كامل بدون فراغات، وتأكد ما انتهت صلاحيته','err'); });
+  }
   function saveToken(){
     try{ localStorage.setItem('astv_gh_token', tok()); st('connStatus','تم حفظ التوكن في هذا المتصفح ✓','ok'); }
     catch(e){ st('connStatus','تعذر حفظ التوكن','err'); }
@@ -158,7 +179,7 @@
         document.getElementById('ntIdPill').textContent='رقم: '+curId;
         st('connStatus','تم تحميل الإعدادات الحالية ✓','ok');
       })
-      .catch(function(e){ st('connStatus','فشل التحميل: '+e.message+' (تأكد من التوكن وصلاحياته)','err'); });
+      .catch(function(e){ st('connStatus','فشل التحميل: '+e.message+' — إذا 401: التوكن غلط أو عبّاه المتصفح تلقائياً؛ فعّل "إظهار التوكن" وتأكد، أو الصق واحد جديد','err'); });
   }
 
   function buildObj(bumpId){
