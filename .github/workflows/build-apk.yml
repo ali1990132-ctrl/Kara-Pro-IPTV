@@ -1,4 +1,4 @@
-name: Build APK
+name: Publish APK
 
 on:
   push:
@@ -8,50 +8,24 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.6'
-
-      - name: Build debug APK
-        run: gradle assembleRelease --no-daemon
-
-      - name: Rename APK
+      - name: Prepare APK + version.json
         run: |
-          cp app/build/outputs/apk/release/app-release.apk A-S.apk
-          cp app/build/outputs/apk/release/app-release.apk "A&S_Tv.apk"
-
-      - name: Generate version.json
-        run: |
-          VC=$(grep -oP 'versionCode\s*=\s*\K[0-9]+' app/build.gradle.kts | head -1)
-          VN=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts | head -1)
-          echo "{\"versionCode\": ${VC}, \"versionName\": \"${VN}\", \"url\": \"https://github.com/ali1990132-ctrl/Kara-Pro-IPTV/releases/download/latest/A-S.apk\"}" > version.json
+          cp prebuilt/A-S.apk A-S.apk
+          cp prebuilt/A-S.apk "A&S_Tv.apk"
+          echo "{\"versionCode\": 94, \"versionName\": \"7.0\", \"url\": \"https://github.com/ali1990132-ctrl/Kara-Pro-IPTV/releases/download/latest/A-S.apk\"}" > version.json
           cat version.json
-
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: A-S-debug-apk
-          path: A-S.apk
-          if-no-files-found: error
 
       - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: A&S — أحدث نسخة
+          name: A&S TV — أحدث نسخة
           body: نسخة A&S TV. نزّل الملف A&S_Tv.apk ونصّبه.
           files: |
             A&S_Tv.apk
