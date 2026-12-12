@@ -58,6 +58,7 @@ class HomeActivity : AppCompatActivity() {
         b.tvAccount.text = getString(R.string.account_id, s.username)
         ExpiryReminder.onSession(this, s.expDate)
         refreshCounts(false)
+        loadWallPosters()
     }
 
     private fun refreshCounts(force: Boolean) {
@@ -77,6 +78,15 @@ class HomeActivity : AppCompatActivity() {
                     tv.text = "${getString(sub)} • $n"
                 } catch (e: Exception) { tv.text = getString(sub) }
             }
+        }
+    }
+
+    private fun loadWallPosters() {
+        lifecycleScope.launch {
+            val urls = ArrayList<String>()
+            try { Cache.load(ContentType.MOVIE).second.forEach { it.logo?.let { u -> if (u.isNotBlank()) urls.add(u) } } } catch (e: Exception) {}
+            try { Cache.load(ContentType.SERIES).second.forEach { it.logo?.let { u -> if (u.isNotBlank()) urls.add(u) } } } catch (e: Exception) {}
+            if (urls.isNotEmpty()) b.posterWall.setPosters(urls)
         }
     }
 
