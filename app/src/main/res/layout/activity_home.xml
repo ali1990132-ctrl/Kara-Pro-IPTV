@@ -31,54 +31,75 @@
 
         <include android:id="@+id/topbar" layout="@layout/layout_topbar" />
 
-        <!-- المربعات بالترتيب (من اليمين): بث مباشر، مسلسلات، أفلام، تجديد الاشتراك -->
+        <!-- يسار: الشعار فوق الثيم المتحرك | يمين: قائمة الأزرار -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:gravity="center"
             android:layoutDirection="ltr"
             android:orientation="horizontal"
-            android:paddingStart="14dp"
-            android:paddingTop="14dp"
-            android:paddingEnd="14dp"
-            android:paddingBottom="10dp">
+            android:paddingStart="16dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="6dp">
 
-            <FrameLayout android:id="@+id/tileRenew" style="@style/HomeTileFrame">
-                <LinearLayout style="@style/HomeTileInner">
-                    <ImageView style="@style/HomeTileIcon" android:src="@drawable/ic_price" />
-                    <TextView style="@style/HomeTileTitle" android:text="@string/tile_renew" />
-                    <TextView style="@style/HomeTileCount" android:text="@string/tile_renew_sub" />
-                </LinearLayout>
-                <ImageView style="@style/HomeTileArrow" />
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.15">
+
+                <ImageView
+                    android:layout_width="230dp"
+                    android:layout_height="230dp"
+                    android:layout_gravity="center"
+                    android:alpha="0.97"
+                    android:contentDescription="@string/app_name"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/logo" />
             </FrameLayout>
 
-            <FrameLayout android:id="@+id/tileMovies" style="@style/HomeTileFrame">
-                <LinearLayout style="@style/HomeTileInner">
-                    <ImageView style="@style/HomeTileIcon" android:src="@drawable/ic_movie" />
-                    <TextView style="@style/HomeTileTitle" android:text="@string/movies" />
-                    <TextView android:id="@+id/countMovies" style="@style/HomeTileCount" />
-                </LinearLayout>
-                <ImageView style="@style/HomeTileArrow" />
-            </FrameLayout>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-            <FrameLayout android:id="@+id/tileSeries" style="@style/HomeTileFrame">
-                <LinearLayout style="@style/HomeTileInner">
-                    <ImageView style="@style/HomeTileIcon" android:src="@drawable/ic_live" />
-                    <TextView style="@style/HomeTileTitle" android:text="@string/series" />
-                    <TextView android:id="@+id/countSeries" style="@style/HomeTileCount" />
+                <LinearLayout android:id="@+id/tileLive" style="@style/MenuBtn">
+                    <ImageView style="@style/MenuChevron" />
+                    <LinearLayout style="@style/MenuText">
+                        <TextView style="@style/MenuTitle" android:text="@string/live" />
+                        <TextView android:id="@+id/countLive" style="@style/MenuCount" />
+                    </LinearLayout>
+                    <ImageView style="@style/MenuIcon" android:src="@drawable/ic_broadcast" />
                 </LinearLayout>
-                <ImageView style="@style/HomeTileArrow" />
-            </FrameLayout>
 
-            <FrameLayout android:id="@+id/tileLive" style="@style/HomeTileFrame">
-                <LinearLayout style="@style/HomeTileInner">
-                    <ImageView style="@style/HomeTileIcon" android:src="@drawable/ic_broadcast" />
-                    <TextView style="@style/HomeTileTitle" android:text="@string/live" />
-                    <TextView android:id="@+id/countLive" style="@style/HomeTileCount" />
+                <LinearLayout android:id="@+id/tileMovies" style="@style/MenuBtn">
+                    <ImageView style="@style/MenuChevron" />
+                    <LinearLayout style="@style/MenuText">
+                        <TextView style="@style/MenuTitle" android:text="@string/movies" />
+                        <TextView android:id="@+id/countMovies" style="@style/MenuCount" />
+                    </LinearLayout>
+                    <ImageView style="@style/MenuIcon" android:src="@drawable/ic_movie" />
                 </LinearLayout>
-                <ImageView style="@style/HomeTileArrow" />
-            </FrameLayout>
+
+                <LinearLayout android:id="@+id/tileSeries" style="@style/MenuBtn">
+                    <ImageView style="@style/MenuChevron" />
+                    <LinearLayout style="@style/MenuText">
+                        <TextView style="@style/MenuTitle" android:text="@string/series" />
+                        <TextView android:id="@+id/countSeries" style="@style/MenuCount" />
+                    </LinearLayout>
+                    <ImageView style="@style/MenuIcon" android:src="@drawable/ic_series" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/tileRenew" style="@style/MenuBtn" android:layout_marginBottom="0dp">
+                    <ImageView style="@style/MenuChevron" />
+                    <LinearLayout style="@style/MenuText">
+                        <TextView style="@style/MenuTitle" android:text="@string/tile_renew" />
+                        <TextView style="@style/MenuCount" android:text="@string/tile_renew_sub" />
+                    </LinearLayout>
+                    <ImageView style="@style/MenuIcon" android:src="@drawable/ic_price" />
+                </LinearLayout>
+            </LinearLayout>
         </LinearLayout>
 
         <!-- الشريط السفلي -->
