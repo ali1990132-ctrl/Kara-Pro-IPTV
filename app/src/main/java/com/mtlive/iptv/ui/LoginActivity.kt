@@ -46,6 +46,8 @@ class LoginActivity : AppCompatActivity() {
         // لو عنده هوست محفوظ نظهر الحقل مباشرة
         if (b.etHost.text.isNotEmpty()) b.cbShowHost.isChecked = true
 
+        // تسجيل الدخول عبر الموبايل يظهر فقط على الشاشات (التلفزيون)
+        b.btnMobileLogin.visibility = if (isTvDevice()) android.view.View.VISIBLE else android.view.View.GONE
         b.btnMobileLogin.setOnClickListener {
             startActivity(Intent(this, MobileLoginActivity::class.java))
         }

@@ -13,6 +13,15 @@ import com.mtlive.iptv.data.ContentType
 import com.mtlive.iptv.data.SessionStore
 import com.mtlive.iptv.databinding.LayoutTopbarBinding
 
+fun Activity.isTvDevice(): Boolean {
+    val pm = packageManager
+    val ui = (getSystemService(android.content.Context.UI_MODE_SERVICE) as? android.app.UiModeManager)
+    if (ui?.currentModeType == android.content.res.Configuration.UI_MODE_TYPE_TELEVISION) return true
+    if (pm.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)) return true
+    if (!pm.hasSystemFeature(android.content.pm.PackageManager.FEATURE_TOUCHSCREEN)) return true
+    return false
+}
+
 object Tabs { const val HOME = 0; const val LIVE = 1; const val MOVIES = 2; const val SERIES = 3; const val SUBS = 4; const val SETTINGS = 5 }
 
 fun Activity.fullscreen() {
