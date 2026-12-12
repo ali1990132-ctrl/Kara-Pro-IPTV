@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -29,12 +29,17 @@ jobs:
       - name: Build release APK (R8 obfuscated)
         run: gradle assembleRelease --no-daemon
 
-      - name: Rename APK
+      - name: Collect APK
         run: cp app/build/outputs/apk/release/app-release.apk A-S-4K-preview.apk
 
-      - name: Upload APK artifact (preview only — not published)
-        uses: actions/upload-artifact@v4
-        with:
-          name: A-S-4K-preview
-          path: A-S-4K-preview.apk
-          if-no-files-found: error
+      - name: Push APK to side branch (preview only — not a release)
+        run: |
+          git config user.name "ci"
+          git config user.email "ci@local"
+          cp A-S-4K-preview.apk /tmp/A-S-4K-preview.apk
+          git checkout --orphan apk-preview
+          git rm -rf . >/dev/null 2>&1 || true
+          cp /tmp/A-S-4K-preview.apk .
+          git add A-S-4K-preview.apk
+          git commit -m "preview apk ${GITHUB_SHA::7}"
+          git push -f origin apk-preview
