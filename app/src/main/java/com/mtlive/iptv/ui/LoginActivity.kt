@@ -31,6 +31,10 @@ class LoginActivity : AppCompatActivity() {
         b.etUser.setText(SessionStore.lastUser(this))
         b.etHost.setText(SessionStore.lastHost(this))
 
+        // أغلفة أفلام متحركة بالخلفية من آخر دخول
+        val cachedPosters = com.mtlive.iptv.data.PosterCache.load(this)
+        if (cachedPosters.isNotEmpty()) b.posterWall.setPosters(cachedPosters)
+
         b.cbShowPass.setOnCheckedChangeListener { _, on ->
             b.etPass.inputType = if (on) InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
                                                  else InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD

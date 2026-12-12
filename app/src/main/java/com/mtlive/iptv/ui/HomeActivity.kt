@@ -86,7 +86,10 @@ class HomeActivity : AppCompatActivity() {
             val urls = ArrayList<String>()
             try { Cache.load(ContentType.MOVIE).second.forEach { it.logo?.let { u -> if (u.isNotBlank()) urls.add(u) } } } catch (e: Exception) {}
             try { Cache.load(ContentType.SERIES).second.forEach { it.logo?.let { u -> if (u.isNotBlank()) urls.add(u) } } } catch (e: Exception) {}
-            if (urls.isNotEmpty()) b.posterWall.setPosters(urls)
+            if (urls.isNotEmpty()) {
+                b.posterWall.setPosters(urls)
+                com.mtlive.iptv.data.PosterCache.save(this@HomeActivity, urls)
+            }
         }
     }
 

@@ -12,6 +12,7 @@
         android:importantForAccessibility="no" />
 
     <com.mtlive.iptv.ui.PosterWallView
+        android:id="@+id/posterWall"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:importantForAccessibility="no" />
