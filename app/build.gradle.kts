@@ -16,7 +16,7 @@ android {
         val vcProp = (project.findProperty("appVersionCode") as String?)?.toIntOrNull()
         val vc = vcProp ?: ((System.currentTimeMillis() / 60000L) - 29_400_000L).toInt()
         versionCode = vc
-        versionName = "4K " + java.text.SimpleDateFormat("yyMMdd.HHmm").format(java.util.Date())
+        versionName = (project.findProperty("appVersionName") as String?) ?: "4K.$vc"
     }
 
     signingConfigs {

@@ -29,10 +29,10 @@ jobs:
       - name: Compute version
         run: |
           echo "VC=$(( $(date +%s)/60 - 29400000 ))" >> $GITHUB_ENV
-          echo "VN=4K $(date +%y%m%d.%H%M)" >> $GITHUB_ENV
+          echo "VN=4K.$(date +%y%m%d.%H%M)" >> $GITHUB_ENV
 
       - name: Build release APK (R8 obfuscated)
-        run: gradle assembleRelease -PappVersionCode=$VC --no-daemon
+        run: gradle assembleRelease -PappVersionCode=$VC -PappVersionName=$VN --no-daemon
 
       - name: Rename APK + version file
         run: |
