@@ -27,7 +27,7 @@ jobs:
           gradle-version: '8.6'
 
       - name: Build release APK (R8 obfuscated)
-        run: gradle assembleRelease --no-daemon
+        run: gradle assembleRelease -PappVersionCode=$(( $(date +%s)/60 - 29400000 )) --no-daemon
 
       - name: Collect APK
         run: cp app/build/outputs/apk/release/app-release.apk A-S-4K-preview.apk

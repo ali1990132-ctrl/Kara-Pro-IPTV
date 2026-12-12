@@ -11,10 +11,12 @@ android {
         applicationId = "com.as4k.live"
         minSdk = 21
         targetSdk = 34
-        // رقم النسخة يزيد تلقائياً مع كل بناء على GitHub (للتحديث من داخل التطبيق)
-        val run = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0
-        versionCode = 100 + run
-        versionName = "4.$run"
+        // رقم النسخة يعتمد على وقت البناء (دقائق) حتى يكون دائماً أعلى من السابق
+        // فينزل كل بناء جديد فوق القديم بدون تعارض، سواء من معاينة أو نشر
+        val vcProp = (project.findProperty("appVersionCode") as String?)?.toIntOrNull()
+        val vc = vcProp ?: ((System.currentTimeMillis() / 60000L) - 29_400_000L).toInt()
+        versionCode = vc
+        versionName = "4K " + java.text.SimpleDateFormat("yyMMdd.HHmm").format(java.util.Date())
     }
 
     signingConfigs {

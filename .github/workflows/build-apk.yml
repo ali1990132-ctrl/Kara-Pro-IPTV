@@ -26,8 +26,13 @@ jobs:
         with:
           gradle-version: '8.6'
 
+      - name: Compute version
+        run: |
+          echo "VC=$(( $(date +%s)/60 - 29400000 ))" >> $GITHUB_ENV
+          echo "VN=4K $(date +%y%m%d.%H%M)" >> $GITHUB_ENV
+
       - name: Build release APK (R8 obfuscated)
-        run: gradle assembleRelease --no-daemon
+        run: gradle assembleRelease -PappVersionCode=$VC --no-daemon
 
       - name: Rename APK + version file
         run: |
@@ -35,9 +40,8 @@ jobs:
           # نفس التطبيق بمكان رابط MT القديم
           cp A-S-4K.apk MT-LIVE.apk
           cp A-S-4K.apk "A&S_4K.apk"
-          VC=$((100 + GITHUB_RUN_NUMBER))
           NOTES=$(git log -1 --pretty=%s | sed 's/"/\\"/g')
-          printf '{"versionCode": %d, "versionName": "4.%d", "url": "https://github.com/%s/releases/download/mt-live-latest/A-S-4K.apk", "notes": "%s"}\n' "$VC" "$GITHUB_RUN_NUMBER" "$GITHUB_REPOSITORY" "$NOTES" > version.json
+          printf '{"versionCode": %d, "versionName": "%s", "url": "https://github.com/%s/releases/download/mt-live-latest/A-S-4K.apk", "notes": "%s"}\n' "$VC" "$VN" "$GITHUB_REPOSITORY" "$NOTES" > version.json
           cat version.json
 
       - name: Upload APK artifact
