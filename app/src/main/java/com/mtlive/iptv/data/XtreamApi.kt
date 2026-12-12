@@ -161,7 +161,8 @@ class XtreamApi(server: String, private val username: String, private val passwo
         /** رقم السيرفر للعرض بدل الرابط */
         fun serverLabel(host: String): String {
             val h = normalize(host).lowercase()
-            val i = ALLOWED_HOSTS.indexOfFirst { it.lowercase() == h || it.lowercase().removeSuffix(":80") == h }
+            val list = RemoteConfig.hosts.ifEmpty { ALLOWED_HOSTS }
+            val i = list.indexOfFirst { it.lowercase() == h || it.lowercase().removeSuffix(":80") == h }
             if (i >= 0) return "Server ${i + 1}"
             return normalize(host).removePrefix("http://").removePrefix("https://")
         }
@@ -182,14 +183,15 @@ class XtreamApi(server: String, private val username: String, private val passwo
             val scope = kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob())
             val result = kotlinx.coroutines.CompletableDeferred<Pair<String, XUser>>()
             val errors = java.util.Collections.synchronizedList(mutableListOf<Exception>())
-            val jobs = ALLOWED_HOSTS.map { host ->
+            val list = RemoteConfig.hosts.ifEmpty { ALLOWED_HOSTS }
+            val jobs = list.map { host ->
                 scope.launch {
                     try {
                         val info = XtreamApi(host, username, password).loginWith(loginClient)
                         result.complete(host to info)
                     } catch (e: Exception) {
                         errors.add(e)
-                        if (errors.size == ALLOWED_HOSTS.size) {
+                        if (errors.size == list.size) {
                             val authFail = errors.firstOrNull { (it.message ?: "").contains("الاشتراك") || (it.message ?: "").contains("غير صحيحة") }
                             result.completeExceptionally(authFail ?: RuntimeException("بيانات الدخول غير صحيحة أو السيرفر غير متاح"))
                         }

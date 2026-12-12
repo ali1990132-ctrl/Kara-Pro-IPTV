@@ -152,7 +152,7 @@ class PaymentActivity : AppCompatActivity() {
         // محاولة 1: إرسال الصورة مباشرة لرقم محدد (jid) داخل واتساب
         if (waPkg != null) {
             val toChat = base().apply {
-                putExtra("jid", "${Plans.WHATSAPP}@s.whatsapp.net")
+                putExtra("jid", "${com.mtlive.iptv.data.RemoteConfig.supportWa ?: Plans.WHATSAPP}@s.whatsapp.net")
                 setPackage(waPkg)
             }
             try { startActivity(toChat); return } catch (e: Exception) { }

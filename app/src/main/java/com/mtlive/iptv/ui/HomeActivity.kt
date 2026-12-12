@@ -59,6 +59,7 @@ class HomeActivity : AppCompatActivity() {
         ExpiryReminder.onSession(this, s.expDate)
         refreshCounts(false)
         loadWallPosters()
+        maybeShowRemoteExtras()
     }
 
     private fun refreshCounts(force: Boolean) {
@@ -79,6 +80,47 @@ class HomeActivity : AppCompatActivity() {
                 } catch (e: Exception) { tv.text = getString(sub) }
             }
         }
+    }
+
+    private var extrasShown = false
+    private fun maybeShowRemoteExtras() {
+        if (extrasShown) return
+        extrasShown = true
+        lifecycleScope.launch {
+            com.mtlive.iptv.data.RemoteConfig.refresh(this@HomeActivity)
+            showAnnouncementThenAd()
+        }
+    }
+
+    private fun showAnnouncementThenAd() {
+        val ann = com.mtlive.iptv.data.RemoteConfig.announcementToShow(this)
+        if (ann != null) {
+            com.mtlive.iptv.data.RemoteConfig.markAnnouncementSeen(this)
+            androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle(ann.title ?: getString(R.string.app_name))
+                .setMessage(ann.message)
+                .setPositiveButton(android.R.string.ok) { _, _ -> showAd() }
+                .setOnDismissListener { showAd() }
+                .show()
+        } else showAd()
+    }
+
+    private fun showAd() {
+        val ad = com.mtlive.iptv.data.RemoteConfig.adToShow(this) ?: return
+        com.mtlive.iptv.data.RemoteConfig.markAdSeen(this)
+        val v = layoutInflater.inflate(R.layout.dialog_ad, null)
+        val img = v.findViewById<android.widget.ImageView>(R.id.imgAd)
+        val title = v.findViewById<android.widget.TextView>(R.id.tvAdTitle)
+        if (!ad.title.isNullOrBlank()) { title.visibility = android.view.View.VISIBLE; title.text = ad.title }
+        coil.Coil.imageLoader(this).enqueue(
+            coil.request.ImageRequest.Builder(this).data(ad.image).target(img).build()
+        )
+        val b = androidx.appcompat.app.AlertDialog.Builder(this).setView(v)
+        if (!ad.url.isNullOrBlank()) b.setPositiveButton(R.string.ad_open) { _, _ ->
+            try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(ad.url))) } catch (e: Exception) {}
+        }
+        b.setNegativeButton(R.string.ad_close, null)
+        b.show()
     }
 
     private fun loadWallPosters() {

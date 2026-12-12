@@ -25,6 +25,7 @@ class SplashActivity : AppCompatActivity() {
         b.imgSplash.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(900).start()
 
         lifecycleScope.launch {
+            try { com.mtlive.iptv.data.RemoteConfig.refresh(this@SplashActivity) } catch (e: Exception) {}
             val saved = SessionStore.load(this@SplashActivity)
             var next: Class<*> = LoginActivity::class.java
             if (saved != null) {

@@ -179,4 +179,6 @@
     <string name="mobile_form_host">الهوست (اختياري)</string>
     <string name="mobile_form_send">إرسال إلى الشاشة</string>
     <string name="mobile_form_done">تم الإرسال ✅ ارجع إلى الشاشة</string>
+    <string name="ad_open">فتح</string>
+    <string name="ad_close">إغلاق</string>
 </resources>
