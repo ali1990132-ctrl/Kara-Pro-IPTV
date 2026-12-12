@@ -46,6 +46,9 @@ class LoginActivity : AppCompatActivity() {
         // لو عنده هوست محفوظ نظهر الحقل مباشرة
         if (b.etHost.text.isNotEmpty()) b.cbShowHost.isChecked = true
 
+        b.btnMobileLogin.setOnClickListener {
+            startActivity(Intent(this, MobileLoginActivity::class.java))
+        }
         b.btnPrices.setOnClickListener {
             startActivity(Intent(this, SubscriptionActivity::class.java).putExtra(SubscriptionActivity.EXTRA_STANDALONE, true))
         }

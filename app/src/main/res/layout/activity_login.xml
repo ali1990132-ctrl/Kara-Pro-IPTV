@@ -55,6 +55,18 @@
                     android:scaleType="fitCenter"
                     android:src="@drawable/logo" />
 
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="-6dp"
+                    android:layout_marginBottom="8dp"
+                    android:letterSpacing="0.08"
+                    android:text="@string/app_version_name"
+                    android:textColor="@color/neon_bright"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
                 <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layoutDirection="ltr">
                     <EditText
                         android:id="@+id/etUser"
@@ -168,6 +180,23 @@
                     android:drawableTint="@color/gold"
                     android:gravity="center"
                     android:text="@string/subscriptions"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnMobileLogin"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_pill_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:drawableStart="@drawable/ic_qr"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="@color/gold"
+                    android:gravity="center"
+                    android:text="@string/mobile_login"
                     android:textColor="@color/white"
                     android:textSize="15sp"
                     android:textStyle="bold" />

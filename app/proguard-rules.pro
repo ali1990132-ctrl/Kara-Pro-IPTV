@@ -51,3 +51,9 @@
 
 # موديل التحديث (ينقرا من version.json عبر Gson)
 -keep class com.mtlive.iptv.ui.UpdateInfo { <fields>; <init>(...); }
+
+# --- QR + NanoHTTPD (إقران الموبايل) ---
+-keep class fi.iki.elonen.** { *; }
+-dontwarn fi.iki.elonen.**
+-keep class com.google.zxing.** { *; }
+-dontwarn com.google.zxing.**

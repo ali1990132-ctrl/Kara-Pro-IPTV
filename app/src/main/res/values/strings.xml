@@ -166,4 +166,17 @@
     <string name="show_password">إظهار كلمة المرور</string>
     <string name="show_host">إظهار الهوست</string>
     <string name="login_hint">اكتب اسم المستخدم وكلمة المرور</string>
+    <string name="app_version_name">A&amp;S 4K</string>
+    <string name="mobile_login">تسجيل الدخول عبر الموبايل</string>
+    <string name="mobile_login_title">تسجيل الدخول عبر الموبايل</string>
+    <string name="mobile_login_steps">١) تأكد أن الموبايل والشاشة على نفس شبكة الواي فاي\n٢) افتح كاميرا الموبايل وامسح الباركود\n٣) اكتب بياناتك بالموبايل واضغط إرسال</string>
+    <string name="mobile_login_or">أو افتح بالموبايل الرابط:</string>
+    <string name="mobile_login_waiting">بانتظار بيانات الدخول من الموبايل…</string>
+    <string name="mobile_login_wifi_needed">تعذّر معرفة عنوان الشبكة — تأكد من اتصال الواي فاي</string>
+    <string name="mobile_form_title">تسجيل الدخول — A&amp;S 4K</string>
+    <string name="mobile_form_user">اسم المستخدم</string>
+    <string name="mobile_form_pass">كلمة المرور</string>
+    <string name="mobile_form_host">الهوست (اختياري)</string>
+    <string name="mobile_form_send">إرسال إلى الشاشة</string>
+    <string name="mobile_form_done">تم الإرسال ✅ ارجع إلى الشاشة</string>
 </resources>

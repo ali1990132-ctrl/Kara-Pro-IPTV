@@ -160,4 +160,17 @@
     <string name="show_password">Show password</string>
     <string name="show_host">Show host</string>
     <string name="login_hint">Enter your username and password</string>
+    <string name="app_version_name">A&amp;S 4K</string>
+    <string name="mobile_login">Login via mobile</string>
+    <string name="mobile_login_title">Login via mobile</string>
+    <string name="mobile_login_steps">1) Make sure the phone and the screen are on the same Wi-Fi\n2) Open the phone camera and scan the QR\n3) Enter your details on the phone and tap Send</string>
+    <string name="mobile_login_or">Or open this link on your phone:</string>
+    <string name="mobile_login_waiting">Waiting for login details from the phone…</string>
+    <string name="mobile_login_wifi_needed">Could not get the network address — check Wi-Fi</string>
+    <string name="mobile_form_title">Login — A&amp;S 4K</string>
+    <string name="mobile_form_user">Username</string>
+    <string name="mobile_form_pass">Password</string>
+    <string name="mobile_form_host">Host (optional)</string>
+    <string name="mobile_form_send">Send to screen</string>
+    <string name="mobile_form_done">Sent ✅ go back to the screen</string>
 </resources>
