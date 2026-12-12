@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة تحكم A&S 4K</title>
+<style>
+  :root{--bg:#07122b;--card:#0e1d3f;--neon:#37a8ff;--gold:#f5c04a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:#fff;font-family:system-ui,Arial;padding:16px}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{text-align:center;color:var(--gold);margin:8px 0 2px}
+  .sub{text-align:center;color:#9fd0ff;margin-bottom:16px;font-size:13px}
+  .card{background:var(--card);border:1px solid var(--neon);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 0 18px #0af3}
+  h2{margin:0 0 10px;font-size:17px;color:var(--gold)}
+  label{display:block;margin:8px 0 4px;font-size:13px;color:#cfe0ff}
+  input,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #2a4c8e;background:#13264f;color:#fff;font-size:15px}
+  textarea{min-height:120px;resize:vertical;direction:ltr}
+  .row{display:flex;gap:10px;align-items:center;margin-top:8px}
+  .row input[type=checkbox]{width:22px;height:22px}
+  .btn{width:100%;margin-top:14px;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--neon),#0e3a8a);color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
+  .btn.load{background:linear-gradient(90deg,#f5c04a,#b8860b)}
+  .msg{text-align:center;margin-top:10px;font-weight:bold;min-height:20px}
+  small{color:#8fb0e0}
+  .tok{direction:ltr}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>لوحة تحكم A&amp;S 4K</h1>
+  <div class="sub">تتحكم بالتطبيق لكل المستخدمين — تنحفظ على GitHub ويقرأها التطبيق تلقائياً</div>
+
+  <div class="card">
+    <h2>🔑 رمز GitHub (Token)</h2>
+    <label>الصق التوكن (صلاحية repo) — يبقى بجهازك فقط</label>
+    <input id="token" class="tok" type="password" placeholder="ghp_xxxxxxxx" autocomplete="off">
+    <button class="btn load" onclick="loadCfg()">تحميل الإعدادات الحالية</button>
+    <div class="msg" id="loadMsg"></div>
+  </div>
+
+  <div class="card">
+    <h2>📡 الهوستات (سيرفر بكل سطر)</h2>
+    <textarea id="hosts" placeholder="http://host1:8080&#10;http://host2:8080"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>📢 رسالة عند فتح التطبيق</h2>
+    <div class="row"><input type="checkbox" id="ann_en"><label style="margin:0">تفعيل</label></div>
+    <label>رقم الرسالة (غيّره لتظهر من جديد)</label>
+    <input id="ann_id" placeholder="1">
+    <label>العنوان</label>
+    <input id="ann_title" placeholder="تنبيه">
+    <label>النص</label>
+    <textarea id="ann_msg" dir="rtl" style="min-height:70px"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>🖼️ إعلان (صورة)</h2>
+    <div class="row"><input type="checkbox" id="ad_en"><label style="margin:0">تفعيل</label></div>
+    <label>رقم الإعلان</label>
+    <input id="ad_id" placeholder="1">
+    <label>العنوان (اختياري)</label>
+    <input id="ad_title">
+    <label>رابط الصورة</label>
+    <input id="ad_img" class="tok" placeholder="https://.../banner.jpg">
+    <label>رابط عند الضغط (اختياري)</label>
+    <input id="ad_url" class="tok" placeholder="https://wa.me/...">
+  </div>
+
+  <div class="card">
+    <h2>📞 رقم دعم واتساب (دولي بدون +)</h2>
+    <input id="wa" class="tok" placeholder="9647711608207">
+  </div>
+
+  <button class="btn" onclick="saveCfg()">💾 حفظ ونشر للتطبيق</button>
+  <div class="msg" id="saveMsg"></div>
+  <p style="text-align:center"><small>الريبو: ali1990132-ctrl/Kara-Pro-IPTV · الملف: config.json · الفرع: main</small></p>
+</div>
+
+<script>
+const OWNER="ali1990132-ctrl", REPO="Kara-Pro-IPTV", PATH="config.json", BRANCH="main";
+const RAW="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/"+PATH;
+let sha=null;
+function $(id){return document.getElementById(id)}
+async function loadCfg(){
+  $("loadMsg").textContent="جاري التحميل…";
+  try{
+    const r=await fetch(RAW+"?t="+Date.now());
+    const c=r.ok?await r.json():{};
+    $("hosts").value=(c.hosts||[]).join("\n");
+    const a=c.announcement||{}; $("ann_en").checked=!!a.enabled; $("ann_id").value=a.id||"1"; $("ann_title").value=a.title||""; $("ann_msg").value=a.message||"";
+    const d=c.ad||{}; $("ad_en").checked=!!d.enabled; $("ad_id").value=d.id||"1"; $("ad_title").value=d.title||""; $("ad_img").value=d.image||""; $("ad_url").value=d.url||"";
+    $("wa").value=c.support_whatsapp||"";
+    // get sha for update
+    const tok=$("token").value.trim();
+    if(tok){ const g=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+PATH+"?ref="+BRANCH,{headers:{Authorization:"token "+tok}}); if(g.ok){sha=(await g.json()).sha;} }
+    $("loadMsg").textContent="تم التحميل ✅";
+  }catch(e){ $("loadMsg").textContent="فشل التحميل: "+e.message }
+}
+function buildCfg(){
+  return {
+    hosts: $("hosts").value.split("\n").map(s=>s.trim()).filter(Boolean),
+    announcement:{enabled:$("ann_en").checked,id:$("ann_id").value.trim()||"1",title:$("ann_title").value,message:$("ann_msg").value},
+    ad:{enabled:$("ad_en").checked,id:$("ad_id").value.trim()||"1",title:$("ad_title").value,image:$("ad_img").value.trim(),url:$("ad_url").value.trim()},
+    support_whatsapp:$("wa").value.trim()
+  };
+}
+async function saveCfg(){
+  const tok=$("token").value.trim();
+  if(!tok){$("saveMsg").textContent="الصق التوكن أولاً";return}
+  $("saveMsg").textContent="جاري الحفظ…";
+  try{
+    if(!sha){ const g=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+PATH+"?ref="+BRANCH,{headers:{Authorization:"token "+tok}}); if(g.ok){sha=(await g.json()).sha;} }
+    const content=btoa(unescape(encodeURIComponent(JSON.stringify(buildCfg(),null,2))));
+    const body={message:"update config via admin",content:content,branch:BRANCH}; if(sha)body.sha=sha;
+    const r=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+PATH,{method:"PUT",headers:{Authorization:"token "+tok,"Content-Type":"application/json"},body:JSON.stringify(body)});
+    if(r.ok){ sha=(await r.json()).content.sha; $("saveMsg").textContent="تم الحفظ والنشر ✅ (يصل للتطبيقات خلال دقائق)"; }
+    else { const e=await r.json(); $("saveMsg").textContent="فشل الحفظ: "+(e.message||r.status); }
+  }catch(e){ $("saveMsg").textContent="خطأ: "+e.message }
+}
+window.onload=()=>loadCfg();
+</script>
+</body>
+</html>
