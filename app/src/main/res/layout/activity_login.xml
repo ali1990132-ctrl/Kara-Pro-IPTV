@@ -11,6 +11,17 @@
         android:src="@drawable/app_bg"
         android:importantForAccessibility="no" />
 
+    <com.mtlive.iptv.ui.PosterWallView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#59040A1F"
+        android:importantForAccessibility="no" />
+
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
