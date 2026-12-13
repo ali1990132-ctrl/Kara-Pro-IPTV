@@ -6,7 +6,19 @@
     "http://renvioweb.online:8080",
     "http://amlive.cc:80"
   ],
-  "announcement": { "enabled": false, "id": "1", "title": "", "message": "" },
-  "ad": { "enabled": false, "id": "1", "image": "", "url": "", "title": "" },
+  "announcement": {
+    "enabled": false,
+    "id": "1",
+    "title": "",
+    "message": ""
+  },
+  "ad": {
+    "enabled": false,
+    "id": "1",
+    "title": "",
+    "image": "",
+    "video": "",
+    "url": ""
+  },
   "support_whatsapp": "9647711608207"
 }
