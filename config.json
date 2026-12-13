@@ -13,10 +13,10 @@
     "message": ""
   },
   "ad": {
-    "enabled": false,
+    "enabled": true,
     "id": "1",
     "title": "",
-    "image": "",
+    "image": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/main/ads/ad_1797122443395.png",
     "video": "",
     "url": ""
   },
