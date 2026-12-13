@@ -33,7 +33,9 @@
   <div class="card">
     <h2>🔑 رمز GitHub (Token)</h2>
     <label>الصق التوكن (صلاحية repo) — يبقى بجهازك فقط</label>
-    <input id="token" class="tok" type="password" placeholder="ghp_xxxxxxxx" autocomplete="off">
+    <input id="token" class="tok" type="password" placeholder="ghp_xxxxxxxx" autocomplete="off" oninput="localStorage.setItem('as4k_tok',this.value.trim())">
+    <div class="row"><input type="checkbox" id="showTok" onclick="document.getElementById('token').type=this.checked?'text':'password'"><label style="margin:0">إظهار التوكن</label></div>
+    <button class="btn" style="background:#5a1020;margin-top:8px" onclick="localStorage.removeItem('as4k_tok');document.getElementById('token').value='';alert('انمسح التوكن')">مسح التوكن المحفوظ</button>
     <button class="btn load" onclick="loadCfg()">تحميل الإعدادات الحالية</button>
     <div class="msg" id="loadMsg"></div>
   </div>
@@ -144,7 +146,7 @@ async function saveCfg(){
     else { const e=await r.json(); $("saveMsg").textContent="فشل الحفظ: "+(e.message||r.status); }
   }catch(e){ $("saveMsg").textContent="خطأ: "+e.message }
 }
-window.onload=()=>loadCfg();
+window.onload=()=>{const t=localStorage.getItem('as4k_tok');if(t)$("token").value=t;loadCfg();};
 </script>
 </body>
 </html>
