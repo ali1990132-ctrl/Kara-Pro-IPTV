@@ -8,12 +8,14 @@
   ],
   "announcement": {
     "enabled": true,
+    "always": true,
     "id": "1",
     "title": "",
     "message": "يوجد عرض داخل الكروب الواتساب "
   },
   "ad": {
     "enabled": true,
+    "always": true,
     "id": "100",
     "title": "",
     "image": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/main/ads/ad_1797122662625.jpg",
