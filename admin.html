@@ -61,8 +61,13 @@
     <input id="ad_id" placeholder="1">
     <label>العنوان (اختياري)</label>
     <input id="ad_title">
-    <label>رابط الصورة</label>
-    <input id="ad_img" class="tok" placeholder="https://.../banner.jpg">
+    <label>صورة الإعلان (من معرض الجهاز)</label>
+    <input id="ad_file" type="file" accept="image/*" onchange="uploadAd(this.files[0])">
+    <div class="msg" id="ad_up"></div>
+    <img id="ad_prev" style="display:none;width:100%;border-radius:10px;margin-top:8px">
+    <input id="ad_img" type="hidden">
+    <label>رابط فيديو يوتيوب (اختياري)</label>
+    <input id="ad_video" class="tok" placeholder="https://youtu.be/...">
     <label>رابط عند الضغط (اختياري)</label>
     <input id="ad_url" class="tok" placeholder="https://wa.me/...">
   </div>
@@ -89,7 +94,8 @@ async function loadCfg(){
     const c=r.ok?await r.json():{};
     $("hosts").value=(c.hosts||[]).join("\n");
     const a=c.announcement||{}; $("ann_en").checked=!!a.enabled; $("ann_id").value=a.id||"1"; $("ann_title").value=a.title||""; $("ann_msg").value=a.message||"";
-    const d=c.ad||{}; $("ad_en").checked=!!d.enabled; $("ad_id").value=d.id||"1"; $("ad_title").value=d.title||""; $("ad_img").value=d.image||""; $("ad_url").value=d.url||"";
+    const d=c.ad||{}; $("ad_en").checked=!!d.enabled; $("ad_id").value=d.id||"1"; $("ad_title").value=d.title||""; $("ad_img").value=d.image||""; $("ad_video").value=d.video||""; $("ad_url").value=d.url||"";
+    if(d.image){$("ad_prev").src=d.image;$("ad_prev").style.display="block";}
     $("wa").value=c.support_whatsapp||"";
     // get sha for update
     const tok=$("token").value.trim();
@@ -101,9 +107,27 @@ function buildCfg(){
   return {
     hosts: $("hosts").value.split("\n").map(s=>s.trim()).filter(Boolean),
     announcement:{enabled:$("ann_en").checked,id:$("ann_id").value.trim()||"1",title:$("ann_title").value,message:$("ann_msg").value},
-    ad:{enabled:$("ad_en").checked,id:$("ad_id").value.trim()||"1",title:$("ad_title").value,image:$("ad_img").value.trim(),url:$("ad_url").value.trim()},
+    ad:{enabled:$("ad_en").checked,id:$("ad_id").value.trim()||"1",title:$("ad_title").value,image:$("ad_img").value.trim(),video:$("ad_video").value.trim(),url:$("ad_url").value.trim()},
     support_whatsapp:$("wa").value.trim()
   };
+}
+async function uploadAd(file){
+  if(!file)return;
+  const tok=$("token").value.trim();
+  if(!tok){$("ad_up").textContent="الصق التوكن أولاً";$("ad_file").value="";return}
+  if(file.size>5*1024*1024){$("ad_up").textContent="الصورة كبيرة (الحد 5MB)";return}
+  $("ad_up").textContent="جاري رفع الصورة…";
+  try{
+    const b64=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result.split(",")[1]);fr.onerror=rej;fr.readAsDataURL(file)});
+    const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+    const path="ads/ad_"+Date.now()+"."+ext;
+    const r=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+path,{method:"PUT",headers:{Authorization:"token "+tok,"Content-Type":"application/json"},body:JSON.stringify({message:"upload ad image",content:b64,branch:BRANCH})});
+    if(r.ok){
+      const url="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/"+path;
+      $("ad_img").value=url; $("ad_prev").src=url; $("ad_prev").style.display="block";
+      $("ad_up").textContent="تم رفع الصورة ✅ — لا تنسَ الحفظ بالأسفل";
+    } else { const e=await r.json(); $("ad_up").textContent="فشل الرفع: "+(e.message||r.status); }
+  }catch(e){ $("ad_up").textContent="خطأ: "+e.message }
 }
 async function saveCfg(){
   const tok=$("token").value.trim();
