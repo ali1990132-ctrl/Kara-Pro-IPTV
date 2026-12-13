@@ -111,27 +111,41 @@ class HomeActivity : AppCompatActivity() {
         val v = layoutInflater.inflate(R.layout.dialog_ad, null)
         val img = v.findViewById<android.widget.ImageView>(R.id.imgAd)
         val title = v.findViewById<android.widget.TextView>(R.id.tvAdTitle)
+        val btnVideo = v.findViewById<android.widget.Button>(R.id.btnAdVideo)
+        val btnOpen = v.findViewById<android.widget.Button>(R.id.btnAdOpen)
+        val btnEnter = v.findViewById<android.widget.Button>(R.id.btnAdEnter)
+
         if (!ad.title.isNullOrBlank()) { title.visibility = android.view.View.VISIBLE; title.text = ad.title }
         if (!ad.image.isNullOrBlank()) {
             coil.Coil.imageLoader(this).enqueue(
                 coil.request.ImageRequest.Builder(this).data(ad.image).target(img).build()
             )
         } else img.visibility = android.view.View.GONE
-        val openVideo = {
-            try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(ad.video))) } catch (e: Exception) {}
+
+        // إعلان بملء الشاشة
+        val dialog = android.app.Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
+        dialog.setContentView(v)
+        dialog.window?.setLayout(
+            android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+            android.view.ViewGroup.LayoutParams.MATCH_PARENT
+        )
+
+        val openUrl = { u: String? ->
+            try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(u))) } catch (e: Exception) {}
         }
-        // ضغط الصورة يفتح الفيديو إن وُجد، وإلا الرابط
-        if (!ad.video.isNullOrBlank()) img.setOnClickListener { openVideo() }
-        else if (!ad.url.isNullOrBlank()) img.setOnClickListener {
-            try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(ad.url))) } catch (e: Exception) {}
+        if (!ad.video.isNullOrBlank()) {
+            btnVideo.visibility = android.view.View.VISIBLE
+            btnVideo.setOnClickListener { openUrl(ad.video) }
+            img.setOnClickListener { openUrl(ad.video) }
+        } else if (!ad.url.isNullOrBlank()) {
+            img.setOnClickListener { openUrl(ad.url) }
         }
-        val b = androidx.appcompat.app.AlertDialog.Builder(this).setView(v)
-        if (!ad.video.isNullOrBlank()) b.setPositiveButton("شاهد الفيديو ▶") { _, _ -> openVideo() }
-        if (!ad.url.isNullOrBlank()) b.setNeutralButton(R.string.ad_open) { _, _ ->
-            try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(ad.url))) } catch (e: Exception) {}
+        if (!ad.url.isNullOrBlank()) {
+            btnOpen.visibility = android.view.View.VISIBLE
+            btnOpen.setOnClickListener { openUrl(ad.url) }
         }
-        b.setNegativeButton(R.string.ad_close, null)
-        b.show()
+        btnEnter.setOnClickListener { dialog.dismiss() }
+        dialog.show()
     }
 
     private fun loadWallPosters() {
