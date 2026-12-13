@@ -301,9 +301,9 @@ class SectionActivity : AppCompatActivity() {
         val ch = channelAdapter?.items?.getOrNull(index) ?: return
         previewId = ch.id
         b.previewName.text = ch.name
-        b.previewLogo.visibility = View.GONE
         b.previewError.visibility = View.GONE
-        b.previewProgress.visibility = View.VISIBLE
+        b.previewProgress.visibility = View.GONE
+        startLogoPulse()
 
         val p = preview ?: buildPreviewPlayer().also { preview = it; b.previewPlayer.player = it }
         p.setMediaItem(MediaItem.fromUri(Uri.parse(ch.url ?: "")))
@@ -320,9 +320,15 @@ class SectionActivity : AppCompatActivity() {
             .build()
         exo.addListener(object : Player.Listener {
             override fun onPlaybackStateChanged(state: Int) {
-                b.previewProgress.visibility = if (state == Player.STATE_BUFFERING) View.VISIBLE else View.GONE
+                b.previewProgress.visibility = View.GONE
+                when (state) {
+                    Player.STATE_READY -> { stopLogoPulse(); b.previewLogo.visibility = View.GONE }
+                    Player.STATE_BUFFERING -> startLogoPulse()
+                }
             }
             override fun onPlayerError(error: PlaybackException) {
+                stopLogoPulse()
+                b.previewLogo.visibility = View.GONE
                 b.previewProgress.visibility = View.GONE
                 b.previewError.visibility = View.VISIBLE
             }
@@ -330,11 +336,34 @@ class SectionActivity : AppCompatActivity() {
         return exo
     }
 
+    private var logoPulse: android.animation.Animator? = null
+    private fun startLogoPulse() {
+        b.previewLogo.visibility = View.VISIBLE
+        if (logoPulse != null) return
+        val sx = android.animation.ObjectAnimator.ofFloat(b.previewLogo, View.SCALE_X, 1f, 0.82f, 1f)
+        val sy = android.animation.ObjectAnimator.ofFloat(b.previewLogo, View.SCALE_Y, 1f, 0.82f, 1f)
+        val al = android.animation.ObjectAnimator.ofFloat(b.previewLogo, View.ALPHA, 0.95f, 0.45f, 0.95f)
+        listOf(sx, sy, al).forEach {
+            it.repeatCount = android.animation.ValueAnimator.INFINITE
+            it.repeatMode = android.animation.ValueAnimator.RESTART
+            it.duration = 950
+        }
+        val set = android.animation.AnimatorSet()
+        set.playTogether(sx, sy, al)
+        set.start()
+        logoPulse = set
+    }
+    private fun stopLogoPulse() {
+        logoPulse?.cancel(); logoPulse = null
+        b.previewLogo.scaleX = 1f; b.previewLogo.scaleY = 1f; b.previewLogo.alpha = 0.9f
+    }
+
     private fun releasePreview() {
         preview?.release()
         preview = null
         b.previewPlayer.player = null
         b.previewProgress.visibility = View.GONE
+        stopLogoPulse()
         if (previewId == null) b.previewLogo.visibility = View.VISIBLE
     }
 
