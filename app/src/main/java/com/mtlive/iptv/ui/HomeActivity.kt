@@ -116,28 +116,26 @@ class HomeActivity : AppCompatActivity() {
         val btnEnter = v.findViewById<android.widget.Button>(R.id.btnAdEnter)
 
         if (!ad.title.isNullOrBlank()) { title.visibility = android.view.View.VISIBLE; title.text = ad.title }
-        if (!ad.image.isNullOrBlank()) {
+        val vid = extractYouTubeId(ad.video)
+        // لو فيه فيديو: يشتغل ويكون قابل للّمس (الصورة تختفي حتى ما تغطّيه)
+        if (!ad.image.isNullOrBlank() && vid == null) {
             coil.Coil.imageLoader(this).enqueue(
                 coil.request.ImageRequest.Builder(this).data(ad.image).target(img).build()
             )
         } else img.visibility = android.view.View.GONE
 
-        // تشغيل الفيديو داخل التطبيق بالصوت (بدون التحويل لليوتيوب)
-        val vid = extractYouTubeId(ad.video)
+        // تشغيل الفيديو داخل التطبيق (صفحة يوتيوب)
         if (vid != null) {
             web.visibility = android.view.View.VISIBLE
             web.settings.javaScriptEnabled = true
             web.settings.domStorageEnabled = true
             web.settings.mediaPlaybackRequiresUserGesture = false
+            web.settings.userAgentString =
+                "Mozilla/5.0 (Linux; Android 10; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
             web.webChromeClient = android.webkit.WebChromeClient()
-            val html = """
-                <html><body style="margin:0;background:#000">
-                <iframe width="100%" height="100%"
-                 src="https://www.youtube.com/embed/$vid?autoplay=1&playsinline=1&rel=0&modestbranding=1"
-                 frameborder="0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
-                </body></html>
-            """.trimIndent()
-            web.loadDataWithBaseURL("https://www.youtube.com", html, "text/html", "utf-8", null)
+            web.webViewClient = android.webkit.WebViewClient()
+            // يفتح صفحة يوتيوب داخل التطبيق: يشتغل حتى الفيديوهات الممنوع تضمينها
+            web.loadUrl("https://m.youtube.com/watch?v=$vid")
         }
 
         // إعلان بملء الشاشة
