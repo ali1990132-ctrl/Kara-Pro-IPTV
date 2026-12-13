@@ -46,6 +46,7 @@
   <div class="card">
     <h2>📢 رسالة عند فتح التطبيق</h2>
     <div class="row"><input type="checkbox" id="ann_en"><label style="margin:0">تفعيل</label></div>
+    <div class="row"><input type="checkbox" id="ann_always"><label style="margin:0">يظهر كل مرة يفتح التطبيق</label></div>
     <label>رقم الرسالة (غيّره لتظهر من جديد)</label>
     <input id="ann_id" placeholder="1">
     <label>العنوان</label>
@@ -57,6 +58,7 @@
   <div class="card">
     <h2>🖼️ إعلان (صورة)</h2>
     <div class="row"><input type="checkbox" id="ad_en"><label style="margin:0">تفعيل</label></div>
+    <div class="row"><input type="checkbox" id="ad_always"><label style="margin:0">يظهر كل مرة يفتح التطبيق</label></div>
     <label>رقم الإعلان</label>
     <input id="ad_id" placeholder="1">
     <label>العنوان (اختياري)</label>
@@ -93,8 +95,8 @@ async function loadCfg(){
     const r=await fetch(RAW+"?t="+Date.now());
     const c=r.ok?await r.json():{};
     $("hosts").value=(c.hosts||[]).join("\n");
-    const a=c.announcement||{}; $("ann_en").checked=!!a.enabled; $("ann_id").value=a.id||"1"; $("ann_title").value=a.title||""; $("ann_msg").value=a.message||"";
-    const d=c.ad||{}; $("ad_en").checked=!!d.enabled; $("ad_id").value=d.id||"1"; $("ad_title").value=d.title||""; $("ad_img").value=d.image||""; $("ad_video").value=d.video||""; $("ad_url").value=d.url||"";
+    const a=c.announcement||{}; $("ann_en").checked=!!a.enabled; $("ann_always").checked=!!a.always; $("ann_id").value=a.id||"1"; $("ann_title").value=a.title||""; $("ann_msg").value=a.message||"";
+    const d=c.ad||{}; $("ad_en").checked=!!d.enabled; $("ad_always").checked=!!d.always; $("ad_id").value=d.id||"1"; $("ad_title").value=d.title||""; $("ad_img").value=d.image||""; $("ad_video").value=d.video||""; $("ad_url").value=d.url||"";
     if(d.image){$("ad_prev").src=d.image;$("ad_prev").style.display="block";}
     $("wa").value=c.support_whatsapp||"";
     // get sha for update
@@ -106,8 +108,8 @@ async function loadCfg(){
 function buildCfg(){
   return {
     hosts: $("hosts").value.split("\n").map(s=>s.trim()).filter(Boolean),
-    announcement:{enabled:$("ann_en").checked,id:$("ann_id").value.trim()||"1",title:$("ann_title").value,message:$("ann_msg").value},
-    ad:{enabled:$("ad_en").checked,id:$("ad_id").value.trim()||"1",title:$("ad_title").value,image:$("ad_img").value.trim(),video:$("ad_video").value.trim(),url:$("ad_url").value.trim()},
+    announcement:{enabled:$("ann_en").checked,always:$("ann_always").checked,id:$("ann_id").value.trim()||"1",title:$("ann_title").value,message:$("ann_msg").value},
+    ad:{enabled:$("ad_en").checked,always:$("ad_always").checked,id:$("ad_id").value.trim()||"1",title:$("ad_title").value,image:$("ad_img").value.trim(),video:$("ad_video").value.trim(),url:$("ad_url").value.trim()},
     support_whatsapp:$("wa").value.trim()
   };
 }
