@@ -203,8 +203,8 @@ class XtreamApi(server: String, private val username: String, private val passwo
 
         val client: OkHttpClient = OkHttpClient.Builder()
             .connectTimeout(30, TimeUnit.SECONDS)
-            .readTimeout(150, TimeUnit.SECONDS)
-            .callTimeout(180, TimeUnit.SECONDS)
+            .readTimeout(60, TimeUnit.SECONDS)
+            // بدون callTimeout: البث الحي اتصال مستمر، وأي حد زمني كان يقطعه دورياً
             .retryOnConnectionFailure(true)
             .followRedirects(true)
             .followSslRedirects(true)

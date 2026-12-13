@@ -73,7 +73,15 @@ class PlayerActivity : AppCompatActivity() {
         val sources = DefaultMediaSourceFactory(this).setDataSourceFactory(androidx.media3.datasource.DefaultDataSource.Factory(this, http))
         val renderers = DefaultRenderersFactory(this)
             .setEnableDecoderFallback(Settings.compatMode(this))
-        val exo = ExoPlayer.Builder(this, renderers).setMediaSourceFactory(sources).build()
+        // مخزّن تشغيل أكبر لتقليل التقطيع عند ضعف الشبكة/السيرفر
+        val loadControl = androidx.media3.exoplayer.DefaultLoadControl.Builder()
+            .setBufferDurationsMs(30_000, 90_000, 3_000, 6_000)
+            .setPrioritizeTimeOverSizeThresholds(true)
+            .build()
+        val exo = ExoPlayer.Builder(this, renderers)
+            .setMediaSourceFactory(sources)
+            .setLoadControl(loadControl)
+            .build()
 
         val media = PlayerQueue.items.map {
             MediaItem.Builder()
