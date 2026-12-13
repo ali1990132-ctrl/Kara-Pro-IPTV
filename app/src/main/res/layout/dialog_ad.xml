@@ -4,14 +4,29 @@
     android:layout_height="match_parent"
     android:background="#F2050A1F">
 
-    <ImageView
-        android:id="@+id/imgAd"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_margin="8dp"
-        android:adjustViewBounds="true"
-        android:contentDescription="ad"
-        android:scaleType="fitCenter" />
+        android:orientation="vertical"
+        android:paddingBottom="64dp">
+
+        <ImageView
+            android:id="@+id/imgAd"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_margin="6dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="ad"
+            android:scaleType="fitCenter" />
+
+        <WebView
+            android:id="@+id/webAd"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:visibility="gone" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/tvAdTitle"
@@ -20,9 +35,9 @@
         android:layout_gravity="top"
         android:background="#66000000"
         android:gravity="center"
-        android:padding="14dp"
+        android:padding="12dp"
         android:textColor="@color/white"
-        android:textSize="20sp"
+        android:textSize="19sp"
         android:textStyle="bold"
         android:visibility="gone" />
 
@@ -33,18 +48,7 @@
         android:background="#88000000"
         android:gravity="center"
         android:orientation="horizontal"
-        android:padding="12dp">
-
-        <Button
-            android:id="@+id/btnAdVideo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
-            android:background="@drawable/bg_menu_btn"
-            android:paddingHorizontal="18dp"
-            android:text="شاهد الفيديو ▶"
-            android:textColor="@color/white"
-            android:visibility="gone" />
+        android:padding="10dp">
 
         <Button
             android:id="@+id/btnAdOpen"

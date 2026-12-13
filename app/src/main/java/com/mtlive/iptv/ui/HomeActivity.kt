@@ -110,8 +110,8 @@ class HomeActivity : AppCompatActivity() {
         com.mtlive.iptv.data.RemoteConfig.markAdSeen(this)
         val v = layoutInflater.inflate(R.layout.dialog_ad, null)
         val img = v.findViewById<android.widget.ImageView>(R.id.imgAd)
+        val web = v.findViewById<android.webkit.WebView>(R.id.webAd)
         val title = v.findViewById<android.widget.TextView>(R.id.tvAdTitle)
-        val btnVideo = v.findViewById<android.widget.Button>(R.id.btnAdVideo)
         val btnOpen = v.findViewById<android.widget.Button>(R.id.btnAdOpen)
         val btnEnter = v.findViewById<android.widget.Button>(R.id.btnAdEnter)
 
@@ -122,6 +122,24 @@ class HomeActivity : AppCompatActivity() {
             )
         } else img.visibility = android.view.View.GONE
 
+        // تشغيل الفيديو داخل التطبيق بالصوت (بدون التحويل لليوتيوب)
+        val vid = extractYouTubeId(ad.video)
+        if (vid != null) {
+            web.visibility = android.view.View.VISIBLE
+            web.settings.javaScriptEnabled = true
+            web.settings.domStorageEnabled = true
+            web.settings.mediaPlaybackRequiresUserGesture = false
+            web.webChromeClient = android.webkit.WebChromeClient()
+            val html = """
+                <html><body style="margin:0;background:#000">
+                <iframe width="100%" height="100%"
+                 src="https://www.youtube.com/embed/$vid?autoplay=1&playsinline=1&rel=0&modestbranding=1"
+                 frameborder="0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+                </body></html>
+            """.trimIndent()
+            web.loadDataWithBaseURL("https://www.youtube.com", html, "text/html", "utf-8", null)
+        }
+
         // إعلان بملء الشاشة
         val dialog = android.app.Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
         dialog.setContentView(v)
@@ -130,22 +148,38 @@ class HomeActivity : AppCompatActivity() {
             android.view.ViewGroup.LayoutParams.MATCH_PARENT
         )
 
-        val openUrl = { u: String? ->
-            try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(u))) } catch (e: Exception) {}
-        }
-        if (!ad.video.isNullOrBlank()) {
-            btnVideo.visibility = android.view.View.VISIBLE
-            btnVideo.setOnClickListener { openUrl(ad.video) }
-            img.setOnClickListener { openUrl(ad.video) }
-        } else if (!ad.url.isNullOrBlank()) {
-            img.setOnClickListener { openUrl(ad.url) }
-        }
         if (!ad.url.isNullOrBlank()) {
             btnOpen.visibility = android.view.View.VISIBLE
-            btnOpen.setOnClickListener { openUrl(ad.url) }
+            btnOpen.setOnClickListener {
+                try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(ad.url))) } catch (e: Exception) {}
+            }
+            if (vid == null) img.setOnClickListener {
+                try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(ad.url))) } catch (e: Exception) {}
+            }
         }
         btnEnter.setOnClickListener { dialog.dismiss() }
+        dialog.setOnDismissListener {
+            try { web.loadUrl("about:blank"); web.destroy() } catch (e: Exception) {}
+        }
         dialog.show()
+    }
+
+    private fun extractYouTubeId(url: String?): String? {
+        if (url.isNullOrBlank()) return null
+        val patterns = listOf(
+            "youtu\\.be/([A-Za-z0-9_-]{6,})",
+            "[?&]v=([A-Za-z0-9_-]{6,})",
+            "youtube\\.com/embed/([A-Za-z0-9_-]{6,})",
+            "youtube\\.com/shorts/([A-Za-z0-9_-]{6,})",
+            "youtube\\.com/live/([A-Za-z0-9_-]{6,})"
+        )
+        for (p in patterns) {
+            val m = Regex(p).find(url)
+            if (m != null) return m.groupValues[1]
+        }
+        // رابط فيه المعرّف فقط
+        if (Regex("^[A-Za-z0-9_-]{6,}$").matches(url.trim())) return url.trim()
+        return null
     }
 
     private fun loadWallPosters() {
