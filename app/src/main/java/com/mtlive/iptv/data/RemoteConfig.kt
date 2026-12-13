@@ -27,7 +27,7 @@ object RemoteConfig {
         var support_whatsapp: String? = null
     }
     class Ann { var enabled = false; var id: String? = null; var title: String? = null; var message: String? = null }
-    class Ad { var enabled = false; var id: String? = null; var image: String? = null; var url: String? = null; var title: String? = null }
+    class Ad { var enabled = false; var id: String? = null; var image: String? = null; var url: String? = null; var title: String? = null; var video: String? = null }
 
     @Volatile var hosts: List<String> = emptyList(); private set
     @Volatile var announcement: Ann? = null; private set
@@ -78,13 +78,13 @@ object RemoteConfig {
 
     fun adToShow(ctx: Context): Ad? {
         val a = ad ?: return null
-        if (!a.enabled || a.image.isNullOrBlank()) return null
+        if (!a.enabled || (a.image.isNullOrBlank() && a.video.isNullOrBlank())) return null
         val seen = ctx.getSharedPreferences(PREF, Context.MODE_PRIVATE).getString(KEY_SEEN_AD, "")
-        if ((a.id ?: a.image) == seen) return null
+        if ((a.id ?: a.image ?: a.video) == seen) return null
         return a
     }
     fun markAdSeen(ctx: Context) {
         val a = ad ?: return
-        ctx.getSharedPreferences(PREF, Context.MODE_PRIVATE).edit().putString(KEY_SEEN_AD, a.id ?: a.image).apply()
+        ctx.getSharedPreferences(PREF, Context.MODE_PRIVATE).edit().putString(KEY_SEEN_AD, a.id ?: a.image ?: a.video).apply()
     }
 }

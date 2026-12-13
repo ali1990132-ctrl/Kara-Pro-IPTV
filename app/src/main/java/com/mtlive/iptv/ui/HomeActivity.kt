@@ -112,11 +112,22 @@ class HomeActivity : AppCompatActivity() {
         val img = v.findViewById<android.widget.ImageView>(R.id.imgAd)
         val title = v.findViewById<android.widget.TextView>(R.id.tvAdTitle)
         if (!ad.title.isNullOrBlank()) { title.visibility = android.view.View.VISIBLE; title.text = ad.title }
-        coil.Coil.imageLoader(this).enqueue(
-            coil.request.ImageRequest.Builder(this).data(ad.image).target(img).build()
-        )
+        if (!ad.image.isNullOrBlank()) {
+            coil.Coil.imageLoader(this).enqueue(
+                coil.request.ImageRequest.Builder(this).data(ad.image).target(img).build()
+            )
+        } else img.visibility = android.view.View.GONE
+        val openVideo = {
+            try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(ad.video))) } catch (e: Exception) {}
+        }
+        // ضغط الصورة يفتح الفيديو إن وُجد، وإلا الرابط
+        if (!ad.video.isNullOrBlank()) img.setOnClickListener { openVideo() }
+        else if (!ad.url.isNullOrBlank()) img.setOnClickListener {
+            try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(ad.url))) } catch (e: Exception) {}
+        }
         val b = androidx.appcompat.app.AlertDialog.Builder(this).setView(v)
-        if (!ad.url.isNullOrBlank()) b.setPositiveButton(R.string.ad_open) { _, _ ->
+        if (!ad.video.isNullOrBlank()) b.setPositiveButton("شاهد الفيديو ▶") { _, _ -> openVideo() }
+        if (!ad.url.isNullOrBlank()) b.setNeutralButton(R.string.ad_open) { _, _ ->
             try { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(ad.url))) } catch (e: Exception) {}
         }
         b.setNegativeButton(R.string.ad_close, null)
