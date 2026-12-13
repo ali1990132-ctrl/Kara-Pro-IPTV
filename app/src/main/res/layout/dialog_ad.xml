@@ -4,29 +4,20 @@
     android:layout_height="match_parent"
     android:background="#F2050A1F">
 
-    <LinearLayout
+    <!-- الفيديو بالخلف ملء الشاشة (للصوت والتشغيل) -->
+    <WebView
+        android:id="@+id/webAd"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:paddingBottom="64dp">
+        android:visibility="gone" />
 
-        <ImageView
-            android:id="@+id/imgAd"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:layout_margin="6dp"
-            android:adjustViewBounds="true"
-            android:contentDescription="ad"
-            android:scaleType="fitCenter" />
-
-        <WebView
-            android:id="@+id/webAd"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:visibility="gone" />
-    </LinearLayout>
+    <!-- الصورة فوق الفيديو ملء الشاشة -->
+    <ImageView
+        android:id="@+id/imgAd"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="ad"
+        android:scaleType="centerCrop" />
 
     <TextView
         android:id="@+id/tvAdTitle"
