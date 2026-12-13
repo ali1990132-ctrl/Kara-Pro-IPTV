@@ -7,19 +7,19 @@
     "http://amlive.cc:80"
   ],
   "announcement": {
-    "enabled": true,
-    "always": true,
+    "enabled": false,
+    "always": false,
     "id": "1",
     "title": "",
     "message": "يوجد عرض داخل الكروب الواتساب "
   },
   "ad": {
-    "enabled": true,
+    "enabled": false,
     "always": true,
     "id": "1",
     "title": "",
     "image": "",
-    "video": "https://youtu.be/IOZYXXnerTE?si=PC1tAXmRrWO0rPhU",
+    "video": "https://youtu.be/iIHS3vnVaig?si=W1uuqED03kHJUF7l",
     "url": ""
   },
   "support_whatsapp": "9647711608207"
