@@ -14,7 +14,7 @@
     "message": "يوجد عرض داخل الكروب الواتساب "
   },
   "ad": {
-    "enabled": false,
+    "enabled": true,
     "always": true,
     "id": "1",
     "title": "",
