@@ -7,10 +7,10 @@
     "http://amlive.cc:80"
   ],
   "announcement": {
-    "enabled": false,
+    "enabled": true,
     "id": "1",
     "title": "",
-    "message": ""
+    "message": "يوجد عرض داخل الكروب الواتساب "
   },
   "ad": {
     "enabled": true,
