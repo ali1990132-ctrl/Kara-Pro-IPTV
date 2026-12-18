@@ -9,9 +9,9 @@
     "http://mortadahadi.online"
   ],
   "notification": {
-    "id": 3,
-    "title": "ريال مدريد",
-    "body": "الف الف الف مبروك الفوز",
+    "id": 4,
+    "title": "انتهت الصيانه",
+    "body": "احذف النسخه القديمه وارجع ثبته من جديد",
     "active": true
   }
 }
