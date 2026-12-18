@@ -3,5 +3,5 @@
   "versionName": "1.7.1.1",
   "url": "https://github.com/ali1990132-ctrl/Kara-Pro-IPTV/raw/as-tv-pro-update/A%26S_TV_pro_v33.apk",
   "notes": "إصلاح تكرار طلب التحديث",
-  "force": true
+  "force": false
 }
