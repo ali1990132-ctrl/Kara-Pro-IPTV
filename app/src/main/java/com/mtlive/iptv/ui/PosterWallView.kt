@@ -26,11 +26,11 @@ class PosterWallView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet
     : View(ctx, attrs) {
 
     private val dp = resources.displayMetrics.density
-    private val tileW = (132 * dp)
+    private val tileW = (100 * dp)
     private val tileH = tileW * 1.5f
-    private val gap = (12 * dp)
+    private val gap = (10 * dp)
     private val cell = tileH + gap
-    private val rad = 16 * dp
+    private val rad = 12 * dp
 
     private var fallback: List<Bitmap> = emptyList()
     private val posters = ArrayList<Bitmap>()
@@ -63,7 +63,7 @@ class PosterWallView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet
         if (tileW <= 0f || !isAttachedToWindow) { pendingUrls = clean; return }
         if (requested) return
         requested = true
-        val pick = clean.shuffled(Random(5)).take(44)
+        val pick = clean.shuffled(Random(5)).take(24)
         val loader = context.imageLoader
         val w = tileW.toInt(); val h = tileH.toInt()
         for (u in pick) {
@@ -173,7 +173,10 @@ class PosterWallView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet
     private fun step() {
         if (!running) return
         val now = System.nanoTime()
-        val dt = if (lastFrame == 0L) 0f else (now - lastFrame) / 1_000_000_000f
+        val elapsed = if (lastFrame == 0L) 0L else now - lastFrame
+        // ~30 إطار بالثانية يكفي للحركة الهادئة ويخفف الحمل على الجهاز
+        if (lastFrame != 0L && elapsed < 32_000_000L) { postOnAnimation { step() }; return }
+        val dt = if (lastFrame == 0L) 0f else elapsed / 1_000_000_000f
         lastFrame = now
         for (col in 0 until colCount) colOffset[col] += colSpeed[col] * dt
         invalidate()

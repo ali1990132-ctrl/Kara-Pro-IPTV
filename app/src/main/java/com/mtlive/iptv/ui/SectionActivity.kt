@@ -315,8 +315,15 @@ class SectionActivity : AppCompatActivity() {
     private fun buildPreviewPlayer(): ExoPlayer {
         val http = OkHttpDataSource.Factory(XtreamApi.client).setUserAgent(XtreamApi.UA)
         val renderers = DefaultRenderersFactory(this).setEnableDecoderFallback(true)
+        // المعاينة صغيرة: مخزّن خفيف وسقف ذاكرة منخفض
+        val lc = androidx.media3.exoplayer.DefaultLoadControl.Builder()
+            .setBufferDurationsMs(8_000, 20_000, 1_500, 4_000)
+            .setTargetBufferBytes(8 * 1024 * 1024)
+            .setPrioritizeTimeOverSizeThresholds(false)
+            .build()
         val exo = ExoPlayer.Builder(this, renderers)
             .setMediaSourceFactory(DefaultMediaSourceFactory(this).setDataSourceFactory(http))
+            .setLoadControl(lc)
             .build()
         exo.addListener(object : Player.Listener {
             override fun onPlaybackStateChanged(state: Int) {
