@@ -1,5 +1,16 @@
 {
   "phone": "07711608207",
+  "ad": {
+    "on": true,
+    "title": "حدث الان",
+    "text": "حدث من داخل التطبيق او انضم للكروب من اجل التحديث",
+    "image": "",
+    "url": "https://chat.whatsapp.com/E6Os9QbQTrUJR9MGCCsr6K?s=cl&p=a&iam=2",
+    "button": "انضم للكروب",
+    "id": "1797683778707",
+    "sig": "[\"حدث الان\",\"حدث من داخل التطبيق او انضم للكروب من اجل التحديث\",\"\",\"https://chat.whatsapp.com/E6Os9QbQTrUJR9MGCCsr6K?s=cl&p=a&iam=2\",\"انضم للكروب\"]"
+  },
+  "messages": [],
   "message": {
     "on": false,
     "id": "1",
@@ -18,15 +29,5 @@
     "http://amlive.cc:80",
     "http://ktvs.xyz:8080",
     "http://ksr36104.online:80"
-  ],
-  "messages": [],
-  "ad": {
-    "on": false,
-    "id": "1",
-    "title": "",
-    "text": "",
-    "image": "",
-    "url": "",
-    "button": "فتح الرابط"
-  }
+  ]
 }
