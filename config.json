@@ -1,0 +1,32 @@
+{
+  "phone": "07711608207",
+  "message": {
+    "on": false,
+    "id": "1",
+    "title": "تنبيه",
+    "text": ""
+  },
+  "maintenance": {
+    "on": false,
+    "text": "التطبيق تحت الصيانة حالياً، حاول لاحقاً."
+  },
+  "blocked": [],
+  "hosts": [
+    "http://karaali.online:2052",
+    "http://8ksh1856.site:8080",
+    "http://renvioweb.online:8080",
+    "http://amlive.cc:80",
+    "http://ktvs.xyz:8080",
+    "http://ksr36104.online:80"
+  ],
+  "messages": [],
+  "ad": {
+    "on": false,
+    "id": "1",
+    "title": "",
+    "text": "",
+    "image": "",
+    "url": "",
+    "button": "فتح الرابط"
+  }
+}
