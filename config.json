@@ -29,5 +29,11 @@
     "http://amlive.cc:80",
     "http://ktvs.xyz:8080",
     "http://ksr36104.online:80"
-  ]
+  ],
+  "vip": [],
+  "vip_price": "5000",
+  "firebase": {
+    "db": ""
+  },
+  "leagues": []
 }
