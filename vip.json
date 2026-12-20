@@ -18,5 +18,20 @@
         "free": false
       }
     ]
+  },
+  {
+    "id": "-1826036799",
+    "type": "series",
+    "title": "الحارة التعبانة",
+    "year": "2027",
+    "poster": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/store-img/vip-1826036799-1797765288063.jpg",
+    "desc": "",
+    "eps": [
+      {
+        "t": "الحلقة 1",
+        "u": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/vip-media/-1826036799e95657-1797765295886.mp4",
+        "free": true
+      }
+    ]
   }
 ]
