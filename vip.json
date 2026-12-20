@@ -38,5 +38,20 @@
         "free": false
       }
     ]
+  },
+  {
+    "id": "-1824999533",
+    "type": "series",
+    "title": "خيارات مستحيلة",
+    "year": "",
+    "poster": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/store-img/vip-1824999533-1797766321981.jpg",
+    "desc": "",
+    "eps": [
+      {
+        "t": "الحلقة 1",
+        "u": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/vip-media/-1824999533e34403-1797766334518.mp4",
+        "free": true
+      }
+    ]
   }
 ]
