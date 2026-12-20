@@ -10,12 +10,20 @@
     "id": "1797796333573",
     "sig": "[\"\",\"\",\"https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/store-img/ad-1797796310296.jpg\",\"https://chat.whatsapp.com/E6Os9QbQTrUJR9MGCCsr6K?s=cl&p=a&iam=2\",\"انضم للكروب\"]"
   },
-  "messages": [],
+  "messages": [
+    {
+      "id": "1797811020476",
+      "date": "2026-12-20",
+      "title": "تسوق الان",
+      "text": "صار الان بامكانك تسوق من المتجر   \nادخل الان ع تسوق وشوف البضاعة النازلة",
+      "push": true
+    }
+  ],
   "message": {
-    "on": false,
-    "id": "1",
-    "title": "تنبيه",
-    "text": ""
+    "on": true,
+    "id": "1797811020476",
+    "title": "تسوق الان",
+    "text": "صار الان بامكانك تسوق من المتجر   \nادخل الان ع تسوق وشوف البضاعة النازلة"
   },
   "maintenance": {
     "on": false,
