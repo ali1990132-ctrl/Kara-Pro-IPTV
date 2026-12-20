@@ -1,16 +1,23 @@
 {
-  "name": "المتجر",
+  "name": "MAX STORE",
   "phone": "07711608207",
   "currency": "د.ع",
   "share_link": "",
-  "delivery": {"on": true, "price": 5000, "free_over": 50000, "note": "التوصيل خلال 24 ساعة"},
+  "delivery": {
+    "on": true,
+    "price": 5000,
+    "free_over": 50000,
+    "note": "التوصيل خلال 48 ساعة"
+  },
   "categories": [
-    {"id": "c1", "name": "إلكترونيات"},
-    {"id": "c2", "name": "إكسسوارات"}
+    {
+      "id": "c1",
+      "name": "إلكترونيات"
+    },
+    {
+      "id": "c2",
+      "name": "إكسسوارات"
+    }
   ],
-  "products": [
-    {"id": "p1", "cat": "c1", "name": "منتج تجريبي 1", "price": "25000", "old": "30000", "img": "", "desc": "هذا منتج تجريبي. احذفه من اللوحة وأضف منتجاتك.", "available": true, "hot": true},
-    {"id": "p2", "cat": "c1", "name": "منتج تجريبي 2", "price": "15000", "old": "", "img": "", "desc": "وصف المنتج", "available": true, "hot": false},
-    {"id": "p3", "cat": "c2", "name": "منتج تجريبي 3 (نفد)", "price": "8000", "old": "", "img": "", "desc": "", "available": false, "hot": false}
-  ]
+  "products": []
 }
