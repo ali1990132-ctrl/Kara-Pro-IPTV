@@ -103,5 +103,25 @@
         "free": false
       }
     ]
+  },
+  {
+    "id": "-1721742472",
+    "type": "series",
+    "title": "بين القلب والقانون",
+    "year": "2027",
+    "poster": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/store-img/vip-1721742472-1797869574957.jpg",
+    "desc": "",
+    "eps": [
+      {
+        "t": "الحلقة 1",
+        "u": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/vip-media/-1721742472e82504-1797869582737.mp4",
+        "free": true
+      },
+      {
+        "t": "الحلقة 2",
+        "u": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/vip-media/-1721742472e89413-1797869589579.mp4",
+        "free": false
+      }
+    ]
   }
 ]
