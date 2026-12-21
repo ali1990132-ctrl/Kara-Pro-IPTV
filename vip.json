@@ -83,5 +83,25 @@
         "free": false
       }
     ]
+  },
+  {
+    "id": "-1723594821",
+    "type": "series",
+    "title": "اليتيمة",
+    "year": "2027",
+    "poster": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/store-img/vip-1723594821-1797867740750.jpg",
+    "desc": "",
+    "eps": [
+      {
+        "t": "الحلقة 1",
+        "u": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/vip-media/-1723594821e49471-1797867749585.mp4",
+        "free": true
+      },
+      {
+        "t": "الحلقة 2",
+        "u": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/vip-media/-1723594821e56187-1797867756286.mp4",
+        "free": false
+      }
+    ]
   }
 ]
