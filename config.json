@@ -79,5 +79,12 @@
   "logo": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/logo/logo-1798117444453.png",
   "snow": true,
   "banner": "",
-  "banner_img": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/store-img/banner-1798131705716.jpg"
+  "banner_img": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/store-img/banner-1798131705716.jpg",
+  "ai": {
+    "url": "",
+    "key": "",
+    "model": "",
+    "wa": "",
+    "sys": ""
+  }
 }
