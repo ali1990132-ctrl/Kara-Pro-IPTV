@@ -14,7 +14,8 @@ def pending(new, old):
     p = new.get("push") or {}
     if p.get("id") and p.get("id") != (old.get("push") or {}).get("id"):
         # The app itself shows the push only if the user matches the audience.
-        out.append(("push", p["id"], p.get("t", ""), p.get("x", ""), p.get("aud", "all")))
+        out.append(("push", p["id"], p.get("t", ""), p.get("x", ""), p.get("aud", "all"),
+                    {k: str(p[k]) for k in ("open", "img") if p.get(k)}))
     seen = {m.get("id") for m in old.get("messages") or []}
     for m in new.get("messages") or []:
         if m.get("push") and m.get("id") not in seen:
@@ -22,9 +23,9 @@ def pending(new, old):
     return out
 
 
-def message(kind, i, t, x, aud):
+def message(kind, i, t, x, aud, extra=None):
     return {"message": {"topic": "all", "android": {"priority": "HIGH"},
-                        "data": {"kind": kind, "id": str(i), "t": t, "x": x, "aud": aud}}}
+                        "data": {"kind": kind, "id": str(i), "t": t, "x": x, "aud": aud, **(extra or {})}}}
 
 
 def main():
