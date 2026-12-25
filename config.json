@@ -122,6 +122,6 @@
     }
   ],
   "remote": {
-    "on": false
+    "on": true
   }
 }
