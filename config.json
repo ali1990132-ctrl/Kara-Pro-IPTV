@@ -5,10 +5,10 @@
     "title": "",
     "text": "",
     "image": "",
-    "url": "https://chat.whatsapp.com/E6Os9QbQTrUJR9MGCCsr6K?s=cl&p=a&iam=2",
-    "button": "انضم للكروب",
-    "id": "1798113810684",
-    "sig": "[\"\",\"\",\"\",\"https://chat.whatsapp.com/E6Os9QbQTrUJR9MGCCsr6K?s=cl&p=a&iam=2\",\"انضم للكروب\"]"
+    "url": "",
+    "button": "",
+    "id": "1798210496919",
+    "sig": "[\"\",\"\",\"\",\"\",\"\"]"
   },
   "messages": [
     {
@@ -20,7 +20,7 @@
     }
   ],
   "message": {
-    "on": true,
+    "on": false,
     "id": "1797811020476",
     "title": "تسوق الان",
     "text": "صار الان بامكانك تسوق من المتجر   \nادخل الان ع تسوق وشوف البضاعة النازلة"
