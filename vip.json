@@ -268,5 +268,20 @@
         "free": true
       }
     ]
+  },
+  {
+    "id": "-1342108246",
+    "type": "series",
+    "title": "النهوة العشائرية",
+    "year": "",
+    "poster": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/store-img/vip-1342108246-1798249205217.jpg",
+    "desc": "",
+    "eps": [
+      {
+        "t": "الحلقة 1",
+        "u": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/vip-media/-1342108246e10101-1798249210205.mp4",
+        "free": true
+      }
+    ]
   }
 ]
