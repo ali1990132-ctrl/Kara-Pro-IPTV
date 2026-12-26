@@ -253,5 +253,20 @@
         "free": false
       }
     ]
+  },
+  {
+    "id": "-1342393484",
+    "type": "series",
+    "title": "عائلة غامضة",
+    "year": "2027",
+    "poster": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/store-img/vip-1342393484-1798249004471.jpg",
+    "desc": "",
+    "eps": [
+      {
+        "t": "الحلقة 1",
+        "u": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/vip-media/-1342393484e10693-1798249010800.mp4",
+        "free": true
+      }
+    ]
   }
 ]
