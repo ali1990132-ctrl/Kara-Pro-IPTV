@@ -72,7 +72,15 @@
   "svc_hide": [],
   "menu_names": {},
   "menu_custom": [],
-  "svc_custom": [],
+  "svc_custom": [
+    {
+      "e": "🎁",
+      "t": "هدية اشتراك",
+      "u": "https://ali1990132-ctrl.github.io/A-S/max-gift.html",
+      "c1": "#ff00ff",
+      "c2": "#ffffff"
+    }
+  ],
   "lock": {},
   "offers": [],
   "push": {
