@@ -1,14 +1,14 @@
 {
   "phone": "07711608207",
   "ad": {
-    "on": false,
+    "on": true,
     "title": "",
     "text": "",
-    "image": "",
+    "image": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/store-img/ad-1798247450573.jpg",
     "url": "",
     "button": "",
-    "id": "1798210496919",
-    "sig": "[\"\",\"\",\"\",\"\",\"\"]"
+    "id": "1798247459442",
+    "sig": "[\"\",\"\",\"https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/store-img/ad-1798247450573.jpg\",\"\",\"\"]"
   },
   "messages": [
     {
