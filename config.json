@@ -157,5 +157,6 @@
   ],
   "remote": {
     "on": true
-  }
+  },
+  "welcome_secs": 3
 }
