@@ -132,12 +132,19 @@
   },
   "home_ad": {
     "on": true,
-    "type": "vid",
-    "imgs": [],
+    "type": "img",
+    "imgs": [
+      "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/store-img/home-1798747831725.jpg",
+      "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/store-img/home-1798747834913.jpg",
+      "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/store-img/home-1798747837506.jpg",
+      "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/store-img/home-1798747839973.jpg",
+      "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/store-img/home-1798747842390.jpg",
+      "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/store-img/home-1798747844924.jpg"
+    ],
     "vid": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/vip-media/home-1798286705922.mp4",
     "snd": true,
     "url": "",
-    "sec": 6
+    "sec": 5
   },
   "reviews": [
     {
