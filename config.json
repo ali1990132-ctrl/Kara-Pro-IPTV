@@ -160,14 +160,14 @@
   },
   "welcome_secs": 3,
   "shop_on": true,
-  "shop_mins": 3,
+  "shop_mins": 2,
   "events": [],
-  "stories_matches": true,
+  "stories_matches": false,
   "stories": [
     {
       "id": "s1798501055909",
       "t": "",
-      "img": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/store-img/story-1798501079444.jpg",
+      "img": "https://raw.githubusercontent.com/ali1990132-ctrl/Kara-Pro-IPTV/max-show-tv-update/store-img/story-1798705777473.jpg",
       "x": "",
       "u": "",
       "to": 1798577999000
