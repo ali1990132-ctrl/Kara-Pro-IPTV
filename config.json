@@ -198,7 +198,9 @@
     "p": "bl"
   },
   "adult_off": false,
-  "cats_off": [],
+  "cats_off": [
+    "اسرائيل"
+  ],
   "autoswitch": true,
   "line_off": false,
   "shop_num_tv": false,
