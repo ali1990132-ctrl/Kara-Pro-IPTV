@@ -203,7 +203,7 @@
   ],
   "autoswitch": true,
   "line_off": false,
-  "shop_num_tv": false,
+  "shop_num_tv": true,
   "channel": "https://chat.whatsapp.com/E6Os9QbQTrUJR9MGCCsr6K?s=cl&p=a&iam=2",
   "tv_plain": [],
   "voice": {
