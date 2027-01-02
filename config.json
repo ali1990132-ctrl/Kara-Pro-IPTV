@@ -233,7 +233,7 @@
   "remote": {
     "on": true
   },
-  "welcome_secs": 3,
+  "welcome_secs": 2,
   "shop_on": true,
   "shop_mins": 1,
   "events": [],
